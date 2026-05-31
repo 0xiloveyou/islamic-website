@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>দোয়ায়ে কুনুত | সংক্ষিপ্ত আরবি-বাংলা সারণি</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b1120;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            padding: 1.2rem;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #0f172ad9;
+            border-radius: 28px;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+            overflow: hidden;
+            border: 1px solid #2d3a5e;
+        }
+
+        /* header minimal */
+        .dua-header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            padding: 1rem 1.2rem;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .dua-header h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            background: linear-gradient(to right, #c084fc, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .dua-header p {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        /* compact table - perfect for screenshot */
+        .compact-table {
+            padding: 1rem 1rem 1.2rem 1rem;
+        }
+
+        .arabic-meaning-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .row-item {
+            display: flex;
+            align-items: baseline;
+            background: #1e293b;
+            border-radius: 14px;
+            padding: 8px 14px;
+            transition: all 0.1s ease;
+            border-left: 3px solid #f59e0b;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .arabic-part {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #facc15;
+            min-width: 130px;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .meaning-part {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            word-break: break-word;
+            flex: 1;
+        }
+
+        .badge-icon {
+            color: #f59e0b;
+            font-size: 0.75rem;
+            margin-right: 8px;
+        }
+
+        /* full dua in one line (optional small) */
+        .full-arabic {
+            background: #111827;
+            padding: 12px 16px;
+            margin: 6px 0 12px 0;
+            border-radius: 20px;
+            text-align: right;
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            border: 1px solid #334155;
+        }
+
+        hr {
+            border-color: #334155;
+            margin: 4px 0;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 12px;
+            border-top: 1px solid #2d3a5e;
+            color: #7e8ba3;
+        }
+
+        @media (max-width: 550px) {
+            .arabic-part {
+                font-size: 1.2rem;
+                min-width: 110px;
+            }
+            .meaning-part {
+                font-size: 0.82rem;
+            }
+            .row-item {
+                padding: 7px 12px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .row-item {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .arabic-part {
+                border-bottom: 1px dashed #475569;
+                padding-bottom: 3px;
+            }
+        }
+
+        /* light mode toggle optional but keep it simple */
+        .theme-mini {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .theme-mini button {
+            background: #2d3748;
+            border: none;
+            border-radius: 40px;
+            padding: 5px 12px;
+            color: white;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        body.light-mode {
+            background: #f1f5f9;
+        }
+        body.light-mode .container {
+            background: white;
+            border: 1px solid #cbd5e1;
+        }
+        body.light-mode .row-item {
+            background: #f8fafc;
+            border-left-color: #f59e0b;
+        }
+        body.light-mode .arabic-part {
+            color: #b45309;
+        }
+        body.light-mode .meaning-part {
+            color: #1e293b;
+        }
+        body.light-mode .full-arabic {
+            background: #fef9e3;
+            color: #2d2a1e;
+        }
+        body.light-mode .dua-header {
+            background: #eef2ff;
+        }
+        body.light-mode .dua-header h1 {
+            color: #1e3a8a;
+            background: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dua-header">
+            <h1><i class="fas fa-hands-praying"></i> দোয়ায়ে কুনুত</h1>
+            <p>আরবি ও সরল বাংলা অর্থ | সংক্ষিপ্ত সারণি (স্ক্রিনশট উপযোগী)</p>
+        </div>
+
+        <!-- সম্পূর্ণ দোয়া আরবি (তুলে ধরা) -->
+        <div style="padding: 0 1rem;">
+            <div class="full-arabic">
+                اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، إِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، إِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، لَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى نَبِيِّنَا مُحَمَّدٍ
+            </div>
+        </div>
+
+        <!-- সংক্ষিপ্ত টেবুলার ফরম্যাট : আরবি + বাংলা (দ্রুত দৃষ্টিগ্রাহ্য) -->
+        <div class="compact-table">
+            <div class="arabic-meaning-grid">
+                <!-- প্রতিটি লাইন = একটি শব্দ বা শব্দাংশ + অর্থ, ফিট for screenshot -->
+                <div class="row-item"><span class="arabic-part">اللَّهُمَّ</span><span class="meaning-part"><i class="fas fa-badge-check badge-icon"></i> হে আল্লাহ!</span></div>
+                <div class="row-item"><span class="arabic-part">اهْدِنِي</span><span class="meaning-part"><i class="fas fa-lightbulb badge-icon"></i> আমাকে হিদায়াত দিন</span></div>
+                <div class="row-item"><span class="arabic-part">فِيمَنْ هَدَيْتَ</span><span class="meaning-part"><i class="fas fa-users badge-icon"></i> যাদের তুমি পথ দেখিয়েছ তাদের অন্তর্ভুক্ত করে</span></div>
+                <div class="row-item"><span class="arabic-part">وَعَافِنِي</span><span class="meaning-part"><i class="fas fa-shield-heart badge-icon"></i> আমাকে নিরাপত্তা ও আরাম দান করুন</span></div>
+                <div class="row-item"><span class="arabic-part">فِيمَنْ عَافَيْتَ</span><span class="meaning-part"><i class="fas fa-hand-holding-heart badge-icon"></i> যাদের তুমি নিরাপত্তা দিয়েছ তাদের সাথে</span></div>
+                <div class="row-item"><span class="arabic-part">وَتَوَلَّنِي</span><span class="meaning-part"><i class="fas fa-user-check badge-icon"></i> আমার অভিভাবক হোন / দায়িত্ব নিন</span></div>
+                <div class="row-item"><span class="arabic-part">فِيمَنْ تَوَلَّيْتَ</span><span class="meaning-part"><i class="fas fa-crown badge-icon"></i> যাদের তুমি অভিভাবকত্ব করেছ তাদের দলভুক্ত করুন</span></div>
+                <div class="row-item"><span class="arabic-part">وَبَارِكْ لِي</span><span class="meaning-part"><i class="fas fa-seedling badge-icon"></i> আমার জন্য বরকত দিন</span></div>
+                <div class="row-item"><span class="arabic-part">فِيمَا أَعْطَيْتَ</span><span class="meaning-part"><i class="fas fa-gift badge-icon"></i> যা কিছু তুমি আমাকে দান করেছ</span></div>
+                <div class="row-item"><span class="arabic-part">وَقِنِي شَرَّ مَا قَضَيْتَ</span><span class="meaning-part"><i class="fas fa-bug badge-icon"></i> আপনি যা ফয়সালা করেছেন তার অনিষ্ট থেকে রক্ষা করুন</span></div>
+                <div class="row-item"><span class="arabic-part">إِنَّكَ تَقْضِي</span><span class="meaning-part"><i class="fas fa-gavel badge-icon"></i> নিশ্চয় তুমি ফয়সালা কর</span></div>
+                <div class="row-item"><span class="arabic-part">وَلَا يُقْضَى عَلَيْكَ</span><span class="meaning-part"><i class="fas fa-infinity badge-icon"></i> এবং তোমার উপর কেউ ফয়সালা করতে পারে না</span></div>
+                <div class="row-item"><span class="arabic-part">إِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ</span><span class="meaning-part"><i class="fas fa-star-of-life badge-icon"></i> তুমি যার বন্ধু/অভিভাবক, সে কখনো লাঞ্ছিত হয় না</span></div>
+                <div class="row-item"><span class="arabic-part">وَلَا يَعِزُّ مَنْ عَادَيْتَ</span><span class="meaning-part"><i class="fas fa-skull-crossbones badge-icon"></i> আর যার সাথে শত্রুতা কর, সে সম্মানিত হয় না</span></div>
+                <div class="row-item"><span class="arabic-part">تَبَارَكْتَ رَبَّنَا</span><span class="meaning-part"><i class="fas fa-pray badge-icon"></i> তুমি বরকতময় হে আমাদের প্রতিপালক</span></div>
+                <div class="row-item"><span class="arabic-part">وَتَعَالَيْتَ</span><span class="meaning-part"><i class="fas fa-arrow-up badge-icon"></i> আর তুমি সুমহান, অতি উচ্চ</span></div>
+                <div class="row-item"><span class="arabic-part">لَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ</span><span class="meaning-part"><i class="fas fa-door-open badge-icon"></i> তোমার থেকে আশ্রয় নেই, কেবল তোমার দিকেই (পালানোর পথ)</span></div>
+                <div class="row-item"><span class="arabic-part">وَصَلَّى اللَّهُ عَلَى نَبِيِّنَا مُحَمَّدٍ</span><span class="meaning-part"><i class="fas fa-mosque badge-icon"></i> আল্লাহ আমাদের নবী মুহাম্মদের উপর রহমত বর্ষণ করুন</span></div>
+            </div>
+        </div>
+
+        <!-- অতি সংক্ষিপ্ত ক্রিয়া সারণি যা স্ক্রিনশটে সহজে ধরা যায় (শুধু আরবি ও বাংলা) -->
+        <div style="padding: 0 1rem 1rem 1rem;">
+            <hr>
+            <div style="display: flex; align-items: center; gap: 8px; margin: 12px 0 8px 0;">
+                <i class="fas fa-table" style="color:#f59e0b; font-size: 1rem;"></i>
+                <span style="font-weight: 600; font-size: 0.9rem;">📖 প্রধান ক্রিয়া-অর্থ (সংক্ষিপ্ত দ্রষ্টব্য)</span>
+            </div>
+            <div style="background: #111827; border-radius: 18px; padding: 8px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+                <div style="font-family: 'Amiri'; font-size: 1rem;"><span style="color:#facc15;">اهْدِنِي</span> → হিদায়াত দাও</div>
+                <div style="font-family: 'Amiri'; font-size: 1rem;"><span style="color:#facc15;">عَافِنِي</span> → নিরাপত্তা দাও</div>
+                <div style="font-family: 'Amiri'; font-size: 1rem;"><span style="color:#facc15;">تَوَلَّنِي</span> → অভিভাবক হও</div>
+                <div style="font-family: 'Amiri'; font-size: 1rem;"><span style="color:#facc15;">بَارِكْ</span> → বরকত দাও</div>
+                <div style="font-family: 'Amiri'; font-size: 1rem;"><span style="color:#facc15;">قِنِي</span> → রক্ষা কর</div>
+                <div style="font-family: 'Amiri'; font-size: 1rem;"><span style="color:#facc15;">تَقْضِي</span> → ফয়সালা করা</div>
+                <div style="font-family: 'Amiri'; font-size: 1rem;"><span style="color:#facc15;">وَالَيْتَ</span> → বন্ধুত্ব/অভিভাবকত্ব</div>
+            </div>
+            <div style="margin-top: 10px; background: #0f172a; border-radius: 18px; padding: 6px 12px; text-align: center; font-size:0.7rem; border: 0.5px solid #334155;">
+                ⚡ সংক্ষিপ্ত সারণি : প্রতিটি শব্দের পাশে বাংলা অর্থ। পুরো দোয়ার মূল বক্তব্য এক নজরে।
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-mobile-alt"></i> দোয়ায়ে কুনুত (বিতর) | আরবি ও বাংলা অর্থ | স্ক্রিনশট-বান্ধব বিন্যাস
+        </div>
+    </div>
+
+    <!-- লাইট/ডার্ক টগল (ছোট) ইউজার চাইলে, কিন্তু মূল টেবিল স্ক্রিনশটের জন্য clear -->
+    <div style="position: fixed; bottom: 18px; right: 18px; z-index: 99;">
+        <button id="quickThemeBtn" style="background: #1e293b; border: none; border-radius: 50px; width: 42px; height: 42px; color: #facc15; cursor: pointer; box-shadow: 0 2px 8px black; font-size: 1.2rem;">
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <script>
+        (function() {
+            // simple theme toggle for readability (不影响紧凑表格布局)
+            const btn = document.getElementById('quickThemeBtn');
+            const body = document.body;
+            const icon = btn.querySelector('i');
+            
+            // check local
+            const saved = localStorage.getItem('duaCompactTheme');
+            if (saved === 'light') {
+                body.classList.add('light-mode');
+                icon.className = 'fas fa-moon';
+            } else {
+                body.classList.remove('light-mode');
+                icon.className = 'fas fa-sun';
+            }
+            
+            btn.addEventListener('click', () => {
+                if (body.classList.contains('light-mode')) {
+                    body.classList.remove('light-mode');
+                    localStorage.setItem('duaCompactTheme', 'dark');
+                    icon.className = 'fas fa-sun';
+                } else {
+                    body.classList.add('light-mode');
+                    localStorage.setItem('duaCompactTheme', 'light');
+                    icon.className = 'fas fa-moon';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

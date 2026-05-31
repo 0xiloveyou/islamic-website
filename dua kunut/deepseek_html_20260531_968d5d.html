@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>দোয়ায়ে কুনুত - বর্ধিত ৬ কলামের শব্দার্থ টেবিল | বড় আরবি ফন্ট</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Segoe UI', 'Noto Sans Bengali', 'Arial', sans-serif;
+        background: #f8fafc;
+        padding: 1.5rem;
+        color: #0f172a;
+    }
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+        overflow-x: auto;
+        padding: 1rem 0.5rem 1.5rem 0.5rem;
+    }
+    h2 {
+        text-align: center;
+        font-size: 1.8rem;
+        margin: 0.5rem 0 0.2rem 0;
+        color: #0c4a6e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    h2 i {
+        color: #2c7da0;
+    }
+    .sub {
+        text-align: center;
+        color: #334155;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        border-bottom: 2px solid #e2e8f0;
+        display: inline-block;
+        width: auto;
+        margin-left: auto;
+        margin-right: auto;
+        padding-bottom: 6px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        font-family: 'Noto Sans Bengali', 'Segoe UI', system-ui, sans-serif;
+        background: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    th {
+        background: #1e293b;
+        color: #facc15;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 12px 5px;
+        border: 1px solid #334155;
+        text-align: center;
+        letter-spacing: 0.5px;
+    }
+    td {
+        border: 1px solid #cbd5e1;
+        padding: 10px 6px;
+        vertical-align: middle;
+        transition: background 0.1s ease;
+    }
+    /* আরবি সেল - বড় ও সুস্পষ্ট */
+    .arabic-lg {
+        font-family: 'Amiri', 'Times New Roman', 'Noto Sans Arabic', serif;
+        font-size: 26px;
+        font-weight: 700;
+        text-align: center;
+        direction: rtl;
+        color: #0f2b3d;
+        background-color: #fefce8;
+        letter-spacing: 1px;
+    }
+    /* বাংলা অর্থ সেল */
+    .bn-meaning {
+        font-size: 15px;
+        font-weight: 500;
+        text-align: center;
+        background-color: #fef9f5;
+        color: #14532d;
+    }
+    /* টীকা / অতিরিক্ত কলাম (৬ষ্ঠ কলাম) */
+    .note-cell {
+        font-size: 12px;
+        text-align: center;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 500;
+    }
+    /* হোভার ইফেক্ট */
+    tr:hover td {
+        background-color: #fef9e3;
+    }
+    tr:hover .arabic-lg {
+        background-color: #fff3cd;
+    }
+    /* ছোট পর্দায় ফন্ট কমানো কিন্তু আরবি বড় রাখা */
+    @media (max-width: 780px) {
+        body {
+            padding: 0.8rem;
+        }
+        .arabic-lg {
+            font-size: 22px;
+        }
+        .bn-meaning {
+            font-size: 12px;
+        }
+        th {
+            font-size: 12px;
+            padding: 8px 4px;
+        }
+        td {
+            padding: 6px 3px;
+        }
+        .note-cell {
+            font-size: 10px;
+        }
+    }
+    @media (max-width: 600px) {
+        .arabic-lg {
+            font-size: 20px;
+        }
+        .bn-meaning {
+            font-size: 11px;
+        }
+    }
+    /* ফুটার স্টাইল */
+    .footer-info {
+        text-align: center;
+        margin-top: 1.2rem;
+        font-size: 12px;
+        color: #475569;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 1rem;
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+    }
+    .highlight {
+        background: #e6f7ff;
+    }
+    .small-badge {
+        background: #e2e8f0;
+        border-radius: 30px;
+        padding: 2px 10px;
+        font-size: 11px;
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <h2>
+        <i class="fas fa-hand-peace"></i> 
+        দোয়ায়ে কুনুত (قنوت الوتر) 
+        <i class="fas fa-quran"></i>
+    </h2>
+    <div style="text-align: center;">
+        <div class="sub">প্রতিটি আরবি শব্দের অর্থ ও টীকা - ৬ কলামের বিস্তারিত টেবিল</div>
+    </div>
+
+    <!-- 6 কলামের টেবিল: ক্রম | আরবি শব্দ | বাংলা অর্থ | আরবি (দ্বিতীয় শব্দ) | বাংলা অর্থ (দ্বিতীয়) | টীকা/মূলমন্তব্য 
+         তবে এখানে আরও কার্যকরীভাবে প্রতিটি সারিতে দুইটি করে আরবি+অর্থ থাকবে + টীকা কলাম = মোট ৬ কলাম 
+         কলামের ক্রম: # | আরবী শব্দ | বাংলা অর্থ | আরবী শব্দ (২য়) | বাংলা অর্থ (২য়) | ব্যাখ্যা / টীকা  
+    -->
+    <table>
+        <thead>
+            <tr>
+                <th>ক্রম</th>
+                <th>আরবী শব্দ</th>
+                <th>বাংলা অর্থ</th>
+                <th>আরবী শব্দ (২য়)</th>
+                <th>বাংলা অর্থ (২য়)</th>
+                <th>টীকা / সংক্ষিপ্ত ব্যাখ্যা</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- সারি 1: اللَّهُمَّ + اهْدِنِي -->
+            <tr><td>১</td><td class="arabic-lg">اللَّهُمَّ</td><td class="bn-meaning">হে আল্লাহ!</td><td class="arabic-lg">اهْدِنِي</td><td class="bn-meaning">আমাকে হিদায়াত করুন</td><td class="note-cell">ইয়া আল্লাহ্ - বিশেষ ডাক</td></tr>
+            <!-- সারি 2: فِيمَنْ + هَدَيْتَ -->
+            <tr><td>২</td><td class="arabic-lg">فِيمَنْ</td><td class="bn-meaning">যাদের মধ্যে</td><td class="arabic-lg">هَدَيْتَ</td><td class="bn-meaning">তুমি হিদায়াত করেছ</td><td class="note-cell">মধ্যে + যারা (সৎকর্মশীল)</td></tr>
+            <!-- সারি 3: وَعَافِنِي + عَافَيْتَ -->
+            <tr><td>৩</td><td class="arabic-lg">وَعَافِنِي</td><td class="bn-meaning">আমাকে নিরাপত্তা দিন</td><td class="arabic-lg">عَافَيْتَ</td><td class="bn-meaning">তুমি নিরাপত্তা দান করেছ</td><td class="note-cell">دنیا و آخرت کی عافیت</td></tr>
+            <!-- সারি 4: وَتَوَلَّنِي + تَوَلَّيْتَ -->
+            <tr><td>৪</td><td class="arabic-lg">وَتَوَلَّنِي</td><td class="bn-meaning">আমার তত্ত্বাবধান করুন</td><td class="arabic-lg">تَوَلَّيْتَ</td><td class="bn-meaning">তুমি অভিভাবকত্ব করেছ</td><td class="note-cell">তত্ত্বাবধান, দায়িত্ব গ্রহণ</td></tr>
+            <!-- সারি 5: وَبَارِكْ + لِي -->
+            <tr><td>৫</td><td class="arabic-lg">وَبَارِكْ</td><td class="bn-meaning">বরকত দিন</td><td class="arabic-lg">لِي</td><td class="bn-meaning">আমার জন্য</td><td class="note-cell">কল্যাণ ও প্রাচুর্য দান</td></tr>
+            <!-- সারি 6: فِيمَا + أَعْطَيْتَ -->
+            <tr><td>৬</td><td class="arabic-lg">فِيمَا</td><td class="bn-meaning">যে সমস্ত কিছুর মধ্যে</td><td class="arabic-lg">أَعْطَيْتَ</td><td class="bn-meaning">তুমি দান করেছ</td><td class="note-cell">দানকৃত নেয়ামতসমূহ</td></tr>
+            <!-- সারি 7: وَقِنِي + شَرَّ -->
+            <tr><td>৭</td><td class="arabic-lg">وَقِنِي</td><td class="bn-meaning">আমাকে রক্ষা করুন</td><td class="arabic-lg">شَرَّ</td><td class="bn-meaning">অমঙ্গল থেকে</td><td class="note-cell">প্রতি অনিষ্ট ও ক্ষতি</td></tr>
+            <!-- সারি 8: مَا + قَضَيْتَ -->
+            <tr><td>৮</td><td class="arabic-lg">مَا</td><td class="bn-meaning">যা (কিছু)</td><td class="arabic-lg">قَضَيْتَ</td><td class="bn-meaning">তুমি ফয়সালা করেছ</td><td class="note-cell">তাকদীরের নির্ধারণ</td></tr>
+            <!-- সারি 9: إِنَّكَ + تَقْضِي -->
+            <tr><td>৯</td><td class="arabic-lg">إِنَّكَ</td><td class="bn-meaning">নিশ্চয় তুমি</td><td class="arabic-lg">تَقْضِي</td><td class="bn-meaning">ফয়সালা করে থাক</td><td class="note-cell">তুমি চূড়ান্ত বিচারক</td></tr>
+            <!-- সারি 10: وَلَا + يُقْضَى -->
+            <tr><td>১০</td><td class="arabic-lg">وَلَا</td><td class="bn-meaning">এবং না</td><td class="arabic-lg">يُقْضَى</td><td class="bn-meaning">ফয়সালা করা হয়</td><td class="note-cell">তোমার বিরুদ্ধে কেউ হুকুম দিতে পারে না</td></tr>
+            <!-- সারি 11: عَلَيْكَ + إِنَّهُ -->
+            <tr><td>১১</td><td class="arabic-lg">عَلَيْكَ</td><td class="bn-meaning">তোমার উপর</td><td class="arabic-lg">إِنَّهُ</td><td class="bn-meaning">নিশ্চয় তিনি (বিষয়টি)</td><td class="note-cell">তোমার কর্তৃত্বের বাইরে নয়</td></tr>
+            <!-- সারি 12: لَا + يَذِلُّ -->
+            <tr><td>১২</td><td class="arabic-lg">لَا</td><td class="bn-meaning">না</td><td class="arabic-lg">يَذِلُّ</td><td class="bn-meaning">লাঞ্ছিত হয়</td><td class="note-cell">অপমানিত, হেয়প্রাপ্ত</td></tr>
+            <!-- সারি 13: مَنْ + وَالَيْتَ -->
+            <tr><td>১৩</td><td class="arabic-lg">مَنْ</td><td class="bn-meaning">সে ব্যক্তি যে</td><td class="arabic-lg">وَالَيْتَ</td><td class="bn-meaning">তুমি বন্ধু হিসেবে গ্রহণ করেছ</td><td class="note-cell">যাকে তুমি ভালবাস ও অভিভাবকত্ব দান কর</td></tr>
+            <!-- সারি 14: وَلَا + يَعِزُّ -->
+            <tr><td>১৪</td><td class="arabic-lg">وَلَا</td><td class="bn-meaning">এবং না</td><td class="arabic-lg">يَعِزُّ</td><td class="bn-meaning">সম্মানিত হয়</td><td class="note-cell">মর্যাদা লাভ করে না</td></tr>
+            <!-- সারি 15: مَنْ + عَادَيْتَ -->
+            <tr><td>১৫</td><td class="arabic-lg">مَنْ</td><td class="bn-meaning">যে ব্যক্তি</td><td class="arabic-lg">عَادَيْتَ</td><td class="bn-meaning">তুমি শত্রুতা করেছ</td><td class="note-cell">তোমার বিরুদ্ধাচরণকারী</td></tr>
+            <!-- সারি 16: تَبَارَكْتَ + رَبَّنَا -->
+            <tr><td>১৬</td><td class="arabic-lg">تَبَارَكْتَ</td><td class="bn-meaning">তুমি বরকতময়, কল্যাণময়</td><td class="arabic-lg">رَبَّنَا</td><td class="bn-meaning">হে আমাদের প্রতিপালক</td><td class="note-cell">আশীর্বাদের উৎস</td></tr>
+            <!-- সারি 17: وَتَعَالَيْتَ + مَنْجَا -->
+            <tr><td>১৭</td><td class="arabic-lg">وَتَعَالَيْتَ</td><td class="bn-meaning">এবং তুমি সুমহান, উচ্চ</td><td class="arabic-lg">مَنْجَا</td><td class="bn-meaning">আশ্রয়স্থল / পরিত্রাণের স্থান</td><td class="note-cell">সমস্ত দোষের উর্ধ্বে</td></tr>
+            <!-- সারি 18: مِنْكَ + إِلَّا -->
+            <tr><td>১৮</td><td class="arabic-lg">مِنْكَ</td><td class="bn-meaning">তোমার (শাস্তি) থেকে</td><td class="arabic-lg">إِلَّا</td><td class="bn-meaning">কিন্তু / ছাড়া</td><td class="note-cell">ব্যতীত, তবে</td></tr>
+            <!-- সারি 19: إِلَيْكَ + وَصَلَّى -->
+            <tr><td>১৯</td><td class="arabic-lg">إِلَيْكَ</td><td class="bn-meaning">তোমার দিকেই</td><td class="arabic-lg">وَصَلَّى</td><td class="bn-meaning">এবং রহমত বর্ষণ করুন</td><td class="note-cell">একমাত্র তোমার কাছে প্রত্যাবর্তন</td></tr>
+            <!-- সারি 20: اللَّهُ + عَلَى -->
+            <tr><td>২০</td><td class="arabic-lg">اللَّهُ</td><td class="bn-meaning">আল্লাহ</td><td class="arabic-lg">عَلَى</td><td class="bn-meaning">উপর</td><td class="note-cell">আল্লাহ তাআলা</td></tr>
+            <!-- সারি 21: نَبِيِّنَا + مُحَمَّدٍ -->
+            <tr><td>২১</td><td class="arabic-lg">نَبِيِّنَا</td><td class="bn-meaning">আমাদের নবী</td><td class="arabic-lg">مُحَمَّدٍ</td><td class="bn-meaning">মুহাম্মদ ﷺ</td><td class="note-cell">শেষ রাসূল, দয়া ও শান্তির দূত</td></tr>
+            <!-- অতিরিক্ত কয়েকটি শব্দ সম্পূর্ণ দোয়ার শেষাংশের জন্য "لَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ" ইতিমধ্যে কাভার হয়েছে কিন্তু পুরো অর্থের জন্য বিশেষ সারি -->
+            <tr><td>২২</td><td class="arabic-lg">لَا مَنْجَا</td><td class="bn-meaning">কোনো আশ্রয় নেই</td><td class="arabic-lg">مِنْكَ إِلَّا إِلَيْكَ</td><td class="bn-meaning">তোমার থেকে ছাড়া তোমার দিকে ছাড়া</td><td class="note-cell">সম্পূর্ণ বাক্যাংশ: তোমার আশ্রয় ছাড়া আর নেই</td></tr>
+        </tbody>
+    </table>
+
+    <!-- বাংলা অনুবাদ ও দো‘আর সম্পূর্ণ পাঠ সংক্ষেপে -->
+    <div style="margin-top: 25px; background: #f1f5f9; border-radius: 20px; padding: 0.9rem 1.5rem;">
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between;">
+            <div><i class="fas fa-book-open" style="color: #b45309;"></i> <strong>সম্পূর্ণ বাংলা অনুবাদ (সারসংক্ষেপ):</strong> “হে আল্লাহ! আপনি যাদেরকে পথ দেখিয়েছেন, তাদের অন্তর্ভুক্ত করে আমাকে পথ দেখান। যাদেরকে নিরাপত্তা দিয়েছেন, আমাকেও নিরাপত্তা দিন। যাদের তত্ত্বাবধান করেছেন, আমার তত্ত্বাবধান করুন। আপনি আমাকে যা দিয়েছেন তাতে বরকত দিন এবং আমার ভাগ্যে যা নির্ধারণ করেছেন তার অনিষ্ট থেকে রক্ষা করুন। নিশ্চয় আপনিই ফয়সালা করেন, আপনার বিরুদ্ধে কেউ ফয়সালা করতে পারে না। আপনি যার বন্ধুত্ব করেন সে কখনো লাঞ্ছিত হয় না এবং যার সাথে শত্রুতা করেন সে সম্মানিত হয় না। আপনি বরকতময় ও মহিমান্বিত, হে আমাদের রব! আপনার শাস্তি থেকে আপনারই কাছে ছাড়া কোনো পরিত্রাণের স্থান নেই। আর আল্লাহ আমাদের নবী মুহাম্মদের উপর রহমত বর্ষণ করুন।”</div>
+        </div>
+    </div>
+
+    <div class="footer-info">
+        <span><i class="fas fa-arrow-right"></i> আরবি ফন্ট বড় করা হয়েছে (২৬px) সহজ পাঠের জন্য</span>
+        <span><i class="fas fa-table-list"></i> ৬টি কলামে শব্দার্থ ও টীকা</span>
+        <span><i class="fas fa-mobile-alt"></i> মোবাইল ও ডেস্কটপ ফ্রেন্ডলি</span>
+        <span><i class="fas fa-camera"></i> স্ক্রিনশটের জন্য উপযোগী</span>
+    </div>
+</div>
+</body>
+</html>

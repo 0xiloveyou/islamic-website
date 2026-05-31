@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dua JSON Editor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #eee;
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      color: #90caf9;
+    }
+    form {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #90caf9;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #444;
+      background: #222;
+      color: #eee;
+      font-family: inherit;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #388e3c;
+    }
+    .preview {
+      margin-top: 30px;
+      padding: 15px;
+      background: #1e1e1e;
+      border-radius: 12px;
+      border: 1px solid #333;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📖 Dua JSON Editor</h1>
+
+  <form id="duaForm">
+    <label>Category</label>
+    <select id="categorySelect">
+      <option value="">-- Select Category --</option>
+      <option value="Oxytocin_QLCC💚">Oxytocin_QLCC💚</option>
+      <option value="QLCC">QLCC</option>
+      <option value="Mercy">Mercy</option>
+      <option value="guidance">guidance</option>
+    </select>
+    <input type="text" id="newCategory" placeholder="Or type new category">
+
+    <label>Arabic Text</label>
+    <textarea id="arabic" rows="2" required></textarea>
+
+    <label>Reference</label>
+    <input type="text" id="reference">
+
+    <label>Full Reference</label>
+    <input type="text" id="fullReference">
+
+    <label>Rating Emoji</label>
+    <input type="text" id="ratingEmoji" placeholder="💚💚💚">
+
+    <h3>📚 Tafsir (5 fields)</h3>
+    <div id="tafsirContainer"></div>
+
+    <label>Shane Nuzul</label>
+    <textarea id="shaneNuzul" rows="2"></textarea>
+
+    <label>Custom Note</label>
+    <textarea id="customNote" rows="2"></textarea>
+
+    <h3>🔠 Word By Word (Paste JSON)</h3>
+    <textarea id="wordByWord" rows="8" placeholder='{
+  "فَسَقَى": "অতঃপর পানি পান করাল",
+  "لَهُمَا": "তাদের জন্য"
+}'></textarea>
+
+    <label>Keywords (comma separated)</label>
+    <input type="text" id="keywords">
+
+    <button type="submit">✅ Save Dua</button>
+  </form>
+
+  <div class="preview">
+    <h2>📌 Live Preview</h2>
+    <pre id="previewBox">{}</pre>
+  </div>
+
+  <script>
+    const form = document.getElementById("duaForm");
+    const previewBox = document.getElementById("previewBox");
+    const tafsirContainer = document.getElementById("tafsirContainer");
+
+    // 5 tafsir fixed fields
+    const tafsirNames = ["তাইসীরুল কুরআন","ইবনে কাসীর","ড. আবু বকর মুহাম্মাদ যাকারিয়া","রওয়াঈ আল-বায়ান","মুহাম্মদ"];
+    tafsirNames.forEach(name => {
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = `
+        <h4>${name}</h4>
+        <label>Short Meaning</label>
+        <textarea data-tafsir="${name}" data-type="mainShortMeaning" rows="2"></textarea>
+        <label>Detailed Tafsir</label>
+        <textarea data-tafsir="${name}" data-type="detailedTafsir" rows="3"></textarea>
+      `;
+      tafsirContainer.appendChild(wrapper);
+    });
+
+    function getFormData() {
+      // Tafsir
+      const tafsir = {};
+      tafsirNames.forEach(name => {
+        tafsir[name] = {
+          mainShortMeaning: document.querySelector(`[data-tafsir="${name}"][data-type="mainShortMeaning"]`).value,
+          detailedTafsir: document.querySelector(`[data-tafsir="${name}"][data-type="detailedTafsir"]`).value
+        };
+      });
+
+      // Word by word (JSON parse)
+      let wordByWord = {};
+      try {
+        wordByWord = JSON.parse(document.getElementById("wordByWord").value || "{}");
+      } catch {
+        wordByWord = {};
+      }
+
+      return {
+        category: document.getElementById("newCategory").value || document.getElementById("categorySelect").value,
+        arabic: document.getElementById("arabic").value,
+        reference: document.getElementById("reference").value,
+        fullReference: document.getElementById("fullReference").value,
+        ratingEmoji: document.getElementById("ratingEmoji").value,
+        multipleTafsir: tafsir,
+        shaneNuzul: document.getElementById("shaneNuzul").value,
+        customNote: document.getElementById("customNote").value,
+        wordByWord,
+        keywords: document.getElementById("keywords").value.split(",").map(s=>s.trim()).filter(Boolean)
+      };
+    }
+
+    form.addEventListener("input", () => {
+      previewBox.textContent = JSON.stringify(getFormData(), null, 2);
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = getFormData();
+
+      const res = await fetch("/posts", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (result.success) {
+        alert("✅ Dua saved!");
+        form.reset();
+        previewBox.textContent = "{}";
+      } else {
+        alert("❌ Error: " + (result.error || "Unknown"));
+      }
+    });
+  </script>
+
+</body>
+</html>

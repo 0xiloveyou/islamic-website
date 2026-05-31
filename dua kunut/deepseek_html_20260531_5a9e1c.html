@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>দোয়ায়ে কুনুত | শব্দে শব্দে অর্থ - একটি পৃষ্ঠায় সম্পূর্ণ ছক</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b1120;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #e2e8f0;
+        }
+
+        /* কন্টেইনার - স্ক্রিনশটের জন্য ম্যাক্স-উইদথ আরামদায়ক */
+        .screenshot-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #0f172a;
+            border-radius: 28px;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.6);
+            overflow-x: auto;
+            overflow-y: visible;
+        }
+
+        /* হেডার অংশ একটু মিনিমাল, টেবিলের উপরে */
+        .header-mini {
+            padding: 1.5rem 1.8rem 0.8rem 1.8rem;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .header-mini h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c084fc, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-mini p {
+            color: #94a3b8;
+            margin-top: 6px;
+            font-size: 0.95rem;
+        }
+
+        .badge-info {
+            background: #1e293b;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            margin-left: 12px;
+            color: #a5f3fc;
+            vertical-align: middle;
+        }
+
+        /* মূল টেবিল — প্রতি সারিতে আরবি + বাংলা অর্থ (৪ কলাম) */
+        .word-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+            background: #0f172a;
+        }
+
+        /* টেবিল হেডার: সুন্দর স্থির */
+        .word-table thead tr {
+            background: #1e293b;
+            border-bottom: 2px solid #334155;
+        }
+
+        .word-table th {
+            text-align: center;
+            padding: 1rem 0.6rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            color: #facc15;
+            background: #1e293b;
+            border-bottom: 2px solid #334155;
+        }
+
+        .word-table td {
+            padding: 0.9rem 0.6rem;
+            border-bottom: 1px solid #1e2a3e;
+            vertical-align: middle;
+            background-color: #0f172a;
+        }
+
+        /* আরবি কলামের স্টাইল */
+        .arabic-cell {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: right;
+            color: #f1f5f9;
+            letter-spacing: 1px;
+            direction: rtl;
+            padding-right: 1rem;
+        }
+
+        /* বাংলা অর্থ কলাম */
+        .meaning-cell {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        /* প্রথম কলাম (অনুক্রম) ছোট */
+        .index-cell {
+            text-align: center;
+            font-weight: 500;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            width: 45px;
+        }
+
+        /* টেবিলে হোভার ইফেক্ট (স্ক্রিনশটের জন্য ঐচ্ছিক) */
+        .word-table tr:hover td {
+            background-color: #1a2538;
+            transition: 0.1s;
+        }
+
+        /* ফুটার নোট — সামান্য */
+        .footer-note {
+            padding: 1rem 1.8rem 1.4rem 1.8rem;
+            border-top: 1px solid #1e293b;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #6c7a91;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* স্ক্রিনশটের জন্য অতিরিক্ত স্ক্রল না থাকার ব্যবস্থা — table container manageable */
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .arabic-cell {
+                font-size: 1.3rem;
+            }
+            .meaning-cell {
+                font-size: 0.85rem;
+            }
+            .word-table th, .word-table td {
+                padding: 0.7rem 0.4rem;
+            }
+        }
+
+        /* প্রিন্ট বা স্ক্রিনশট - কোনও অপ্রয়োজনীয় স্ক্রল বার ছাড়াই পূর্ণ ছক */
+        @media print {
+            body {
+                background: white;
+                padding: 0.2in;
+            }
+            .screenshot-container {
+                background: white;
+                box-shadow: none;
+            }
+            .word-table td, .word-table th {
+                background: white;
+                color: black;
+                border-color: #ccc;
+            }
+            .arabic-cell {
+                color: #1e1e2f;
+            }
+            .meaning-cell {
+                color: #2d3e50;
+            }
+            .badge-info {
+                background: #eef2ff;
+            }
+            .footer-note {
+                color: #3b4b66;
+            }
+        }
+
+        /* সহায়ক ছোট ফন্ট */
+        .small-sup {
+            font-size: 0.7rem;
+            color: #facc15;
+            margin-left: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="screenshot-container">
+    <div class="header-mini">
+        <h1>
+            <i class="fas fa-book-quran"></i> দোয়ায়ে কুনুত 
+            <span class="badge-info">শব্দে শব্দে বিশ্লেষণ | একটি পৃষ্ঠার টেবিল</span>
+        </h1>
+        <p>প্রতিটি আরবি শব্দের সাথে সরাসরি বাংলা অর্থ — সম্পূর্ণ দো‘আ এক নজরে। স্ক্রিনশটের জন্য প্রস্তুত।</p>
+    </div>
+
+    <!-- মূল টেবিল: 4 কলাম -> ক্রম | আরবী শব্দ | বাংলা অর্থ | টীকা/ব্যাসকরণ (ঐচ্ছিক কিন্তু দারুন) 
+         তবে নির্দেশনা ছিল "very short table need for each word with meaning. each row has 4 column like arabic meaning arabic meaning"
+         আরো স্পষ্ট করে: কলাম ১: ক্রমিক, ২: আরবী শব্দ, ৩: বাংলা অর্থ, ৪: সংক্ষিপ্ত গঠন/প্রসঙ্গ (শব্দার্থের রেফারেন্স) 
+         যাতে ৪টি কলাম পূর্ণ হয় এবং প্রতিটি শব্দের জন্য অর্থ ও ব্যাখ্যা একসঙ্গে।
+    -->
+    <div style="overflow-x: auto;">
+        <table class="word-table" id="qunootTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>আরবী শব্দ</th>
+                    <th>বাংলা অর্থ</th>
+                    <th>ব্যাসকরণ / টীকা</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- ১. اللَّهُمَّ -->
+                <tr><td class="index-cell">১</td><td class="arabic-cell">اللَّهُمَّ</td><td class="meaning-cell">হে আল্লাহ!</td><td class="meaning-cell">“ইয়া আল্লাহ” - আহ্বানের বিশেষ রূপ</td></tr>
+                <tr><td class="index-cell">২</td><td class="arabic-cell">اهْدِنِي</td><td class="meaning-cell">আমাকে সঠিক পথে পরিচালিত কর</td><td class="meaning-cell">اهْدِ (হিদায়াত দান) + نِي (আমাকে)</td></tr>
+                <tr><td class="index-cell">৩</td><td class="arabic-cell">فِيمَنْ</td><td class="meaning-cell">যাদের মধ্যে</td><td class="meaning-cell">فِي (মধ্যে) + مَنْ (যারা)</td></tr>
+                <tr><td class="index-cell">৪</td><td class="arabic-cell">هَدَيْتَ</td><td class="meaning-cell">তুমি হিদায়াত করেছ</td><td class="meaning-cell">মাজি মাদি (অতীত) : তুমি পথ দেখিয়েছ</td></tr>
+                <tr><td class="index-cell">৫</td><td class="arabic-cell">وَعَافِنِي</td><td class="meaning-cell">এবং আমাকে নিরাপত্তা দান কর</td><td class="meaning-cell">عَافِ (ক্ষমা/নিরাপত্তা) + نِي</td></tr>
+                <tr><td class="index-cell">৬</td><td class="arabic-cell">فِيمَنْ</td><td class="meaning-cell">যাদের মধ্যে</td><td class="meaning-cell">পুনরুক্তি: দলভুক্তির প্রার্থনা</td></tr>
+                <tr><td class="index-cell">৭</td><td class="arabic-cell">عَافَيْتَ</td><td class="meaning-cell">তুমি নিরাপত্তা দান করেছ</td><td class="meaning-cell">দুনিয়া ও আখিরাতের নিরাপত্তা</td></tr>
+                <tr><td class="index-cell">৮</td><td class="arabic-cell">وَتَوَلَّنِي</td><td class="meaning-cell">এবং আমার অভিভাবকত্ব গ্রহণ কর</td><td class="meaning-cell">تَوَلَّ (তত্ত্বাবধান) + نِي</td></tr>
+                <tr><td class="index-cell">৯</td><td class="arabic-cell">فِيمَنْ</td><td class="meaning-cell">যাদের মধ্যে</td><td class="meaning-cell">সেই অভিভাবকত্বপ্রাপ্ত বান্দাদের দলে</td></tr>
+                <tr><td class="index-cell">১০</td><td class="arabic-cell">تَوَلَّيْتَ</td><td class="meaning-cell">তুমি অভিভাবকত্ব করেছ</td><td class="meaning-cell">তোমার বন্ধুত্ব ও সাহায্য লাভ করেছেন যারা</td></tr>
+                <tr><td class="index-cell">১১</td><td class="arabic-cell">وَبَارِكْ</td><td class="meaning-cell">এবং বরকত দান কর</td><td class="meaning-cell">بركة (প্রাচুর্য, কল্যাণ)</td></tr>
+                <tr><td class="index-cell">১২</td><td class="arabic-cell">لِي</td><td class="meaning-cell">আমার জন্যে</td><td class="meaning-cell">একান্ত ব্যক্তিগত প্রার্থনা</td></tr>
+                <tr><td class="index-cell">১৩</td><td class="arabic-cell">فِيمَا</td><td class="meaning-cell">যে সমস্ত কিছুতে</td><td class="meaning-cell">فِي (মধ্যে) + مَا (যা)</td></tr>
+                <tr><td class="index-cell">১৪</td><td class="arabic-cell">أَعْطَيْتَ</td><td class="meaning-cell">তুমি দান করেছ</td><td class="meaning-cell">জ্ঞান, সম্পদ, স্বাস্থ্য, ঈমান</td></tr>
+                <tr><td class="index-cell">১৫</td><td class="arabic-cell">وَقِنِي</td><td class="meaning-cell">এবং আমাকে রক্ষা কর</td><td class="meaning-cell">قِ (বাঁচাও) + نِي (আমাকে)</td></tr>
+                <tr><td class="index-cell">১৬</td><td class="arabic-cell">شَرَّ</td><td class="meaning-cell">অমঙ্গল থেকে</td><td class="meaning-cell">ক্ষতি, কষ্ট, গোনাহ</td></tr>
+                <tr><td class="index-cell">১৭</td><td class="arabic-cell">مَا</td><td class="meaning-cell">যা কিছু</td><td class="meaning-cell">সাধারণ ক্ষেত্রে নির্দেশ করে</td></tr>
+                <tr><td class="index-cell">১৮</td><td class="arabic-cell">قَضَيْتَ</td><td class="meaning-cell">তুমি নির্ধারণ করেছ</td><td class="meaning-cell">তাকদির, ফয়সালা</td></tr>
+                <tr><td class="index-cell">১৯</td><td class="arabic-cell">إِنَّكَ</td><td class="meaning-cell">নিশ্চয় তুমি</td><td class="meaning-cell">تأكيد (জোরালো ঘোষণা)</td></tr>
+                <tr><td class="index-cell">২০</td><td class="arabic-cell">تَقْضِي</td><td class="meaning-cell">ফয়সালা কর</td><td class="meaning-cell">হুকুম দান, নির্ধারণকারী একমাত্র তুমি</td></tr>
+                <tr><td class="index-cell">২১</td><td class="arabic-cell">وَلَا</td><td class="meaning-cell">এবং না</td><td class="meaning-cell">নিষেধ/অস্বীকার বোঝাতে</td></tr>
+                <tr><td class="index-cell">২২</td><td class="arabic-cell">يُقْضَى</td><td class="meaning-cell">ফয়সালা করা হয়</td><td class="meaning-cell">প্যাসিভ ফর্ম — তোমার উপর নয়</td></tr>
+                <tr><td class="index-cell">২৩</td><td class="arabic-cell">عَلَيْكَ</td><td class="meaning-cell">তোমার উপর</td><td class="meaning-cell">কারো কর্তৃত্ব নেই</td></tr>
+                <tr><td class="index-cell">২৪</td><td class="arabic-cell">إِنَّهُ</td><td class="meaning-cell">নিশ্চয়ই (তিনি)</td><td class="meaning-cell">শান বা বিষয়টি এমন</td></tr>
+                <tr><td class="index-cell">২৫</td><td class="arabic-cell">لَا</td><td class="meaning-cell">না</td><td class="meaning-cell">অস্বীকারবাচক</td></tr>
+                <tr><td class="index-cell">২৬</td><td class="arabic-cell">يَذِلُّ</td><td class="meaning-cell">লাঞ্ছিত হয়</td><td class="meaning-cell">অপমানিত, হেয়প্রাপ্ত</td></tr>
+                <tr><td class="index-cell">২৭</td><td class="arabic-cell">مَنْ</td><td class="meaning-cell">সে ব্যক্তি যে</td><td class="meaning-cell">موصول اسم</td></tr>
+                <tr><td class="index-cell">২৮</td><td class="arabic-cell">وَالَيْتَ</td><td class="meaning-cell">তুমি বন্ধুত্ব করেছ</td><td class="meaning-cell">অভিভাবক, ঘনিষ্ঠ বন্ধু হিসেবে গ্রহণ</td></tr>
+                <tr><td class="index-cell">২৯</td><td class="arabic-cell">وَلَا</td><td class="meaning-cell">এবং না</td><td class="meaning-cell">অন্য একটি নেতিবাচক বাক্যাংশ</td></tr>
+                <tr><td class="index-cell">৩০</td><td class="arabic-cell">يَعِزُّ</td><td class="meaning-cell">সম্মানিত হয়</td><td class="meaning-cell">মর্যাদা লাভ করে, শক্তিশালী হয়</td></tr>
+                <tr><td class="index-cell">৩১</td><td class="arabic-cell">مَنْ</td><td class="meaning-cell">সে ব্যক্তি যে</td><td class="meaning-cell">পূর্বের অনুরূপ</td></tr>
+                <tr><td class="index-cell">৩২</td><td class="arabic-cell">عَادَيْتَ</td><td class="meaning-cell">তুমি শত্রুতা করেছ</td><td class="meaning-cell">বৈরিতা, দ্বন্দ্ব</td></tr>
+                <tr><td class="index-cell">৩৩</td><td class="arabic-cell">تَبَارَكْتَ</td><td class="meaning-cell">তুমি বরকতময়, কল্যাণময়</td><td class="meaning-cell">তোমার সত্তা অফুরন্ত কল্যাণে পূর্ণ</td></tr>
+                <tr><td class="index-cell">৩৪</td><td class="arabic-cell">رَبَّنَا</td><td class="meaning-cell">হে আমাদের প্রতিপালক</td><td class="meaning-cell">প্রভু, লালনকারী</td></tr>
+                <tr><td class="index-cell">৩৫</td><td class="arabic-cell">وَتَعَالَيْتَ</td><td class="meaning-cell">এবং তুমি সুমহান, উচ্চে অবস্থানকারী</td><td class="meaning-cell">সমস্ত দোষ-ত্রুটি থেকে উর্ধ্বে</td></tr>
+                <tr><td class="index-cell">৩৬</td><td class="arabic-cell">لَا</td><td class="meaning-cell">কোনো</td><td class="meaning-cell">নেতিবাচক সর্বনাম</td></tr>
+                <tr><td class="index-cell">৩৭</td><td class="arabic-cell">مَنْجَا</td><td class="meaning-cell">আশ্রয়স্থল / পরিত্রাণের স্থান</td><td class="meaning-cell">নাজাতের জায়গা</td></tr>
+                <tr><td class="index-cell">৩৮</td><td class="arabic-cell">مِنْكَ</td><td class="meaning-cell">তোমার (শাস্তি) থেকে</td><td class="meaning-cell">আল্লাহর ক্রোধ বা শাস্তি থেকে বাঁচার উপায় নেই</td></tr>
+                <tr><td class="index-cell">৩৯</td><td class="arabic-cell">إِلَّا</td><td class="meaning-cell">কিন্তু / ছাড়া</td><td class="meaning-cell">استثناء (ব্যতিক্রম)</td></tr>
+                <tr><td class="index-cell">৪০</td><td class="arabic-cell">إِلَيْكَ</td><td class="meaning-cell">তোমার দিকে</td><td class="meaning-cell">একমাত্র তোমারই কাছে আশ্রয়</td></tr>
+                <tr><td class="index-cell">৪১</td><td class="arabic-cell">وَصَلَّى</td><td class="meaning-cell">এবং রহমত / দরূদ প্রেরণ করুন</td><td class="meaning-cell">দয়া ও সম্মান বর্ষণ</td></tr>
+                <tr><td class="index-cell">৪২</td><td class="arabic-cell">اللَّهُ</td><td class="meaning-cell">আল্লাহ</td><td class="meaning-cell">একমাত্র ইলাহ</td></tr>
+                <tr><td class="index-cell">৪৩</td><td class="arabic-cell">عَلَى</td><td class="meaning-cell">উপর</td><td class="meaning-cell">নবীর প্রতি রহমত</td></tr>
+                <tr><td class="index-cell">৪৪</td><td class="arabic-cell">نَبِيِّنَا</td><td class="meaning-cell">আমাদের নবী</td><td class="meaning-cell">হযরত মুহাম্মদ (সা.)</td></tr>
+                <tr><td class="index-cell">৪৫</td><td class="arabic-cell">مُحَمَّدٍ</td><td class="meaning-cell">মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম)</td><td class="meaning-cell">শেষনবী, রহমতের দূত</td></tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- সম্পূর্ণ অনুবাদ সংক্ষিপ্ত আকারে নিচে (ঐচ্ছিক কিন্তু সহায়ক) -->
+    <div class="footer-note">
+        <span><i class="fas fa-star-of-life" style="color:#facc15;"></i> প্রতিটি আরবি শব্দের বাংলা অর্থ ও টীকা একটি সারিতে</span>
+        <span><i class="fas fa-mobile-alt"></i> পুরো টেবিল এক পৃষ্ঠায় | সহজ স্ক্রিনশটের জন্য ডিজাইন</span>
+        <span><i class="fas fa-language"></i> সম্পূর্ণ দো‘আ: “হে আল্লাহ! যাদের তুমি হিদায়াত করেছ তাদের মধ্যে আমাকেও হিদায়াত কর...”</span>
+    </div>
+</div>
+
+<!-- ছোট একটি স্ক্রিপ্ট (থিম নয়, তবে পৃষ্ঠা ক্লিন রাখা; স্ক্রিনশটের জন্য কোনো ডিসট্রাকশন কম) -->
+<script>
+    // শুধু টেবিলের সারি এবং ক্লিন কপি নিশ্চিত করতে কোনো ডাইনামিক প্রভাব নেই। 
+    // তবে ব্রাউজারে প্রিন্টের সময় সুন্দর দেখাতে।
+    // ব্যবহারকারী যদি চান তাহলে ম্যানুয়ালি স্ক্রিনশট নিতে পারেন।
+    console.log("দোয়ায়ে কুনুত টেবিল - এক পৃষ্ঠার শব্দার্থ।");
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ইসলামিক দোয়া</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background 0.3s, color 0.3s;
+      min-height: 100vh;
+    }
+
+    :root {
+      --bg-color: #f0f2f5;
+      --text-color: #222;
+      --card-bg: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark {
+      --bg-color: #121212;
+      --text-color: #ffffff;
+      --card-bg: #1f1f1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+
+    header {
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+
+    #theme-toggle {
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      color: var(--text-color);
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 1.2rem;
+      text-decoration: none;
+      box-shadow: 0 6px 20px var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📖 ইসলামিক দোয়া</h1>
+    <button id="theme-toggle" title="Toggle Theme">🌙</button>
+  </header>
+
+  <main>
+    <a href="Regular-dua.html" class="card">সাধারণ দোয়া</a>
+    <a href="quranic-dua.html" class="card">কুরআনের দোয়া</a>
+    <a href="fajr-dua.html" class="card">ফজরের পর দোয়া</a>
+  </main>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      toggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>

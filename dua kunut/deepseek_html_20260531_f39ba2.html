@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>দোয়ায়ে কুনুত | শব্দে শব্দে বিশ্লেষণ ও অর্থ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-body: #0f172a;
+            --surface: #1e293b;
+            --surface-card: #334155;
+            --text-main: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent: #f59e0b;
+            --border: #475569;
+            --arabic-bg: #0f172a80;
+            --word-hover: #3b82f620;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.3);
+            --transition: all 0.25s ease;
+        }
+
+        body.light {
+            --bg-body: #f8fafc;
+            --surface: #ffffff;
+            --surface-card: #f1f5f9;
+            --text-main: #0f172a;
+            --text-secondary: #334155;
+            --border: #e2e8f0;
+            --arabic-bg: #eef2ff;
+            --word-hover: #d9e6ff;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Noto Sans Bengali', sans-serif;
+            line-height: 1.5;
+            transition: var(--transition);
+            padding: 2rem 1.2rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .glass-header {
+            background: var(--surface);
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #fcd34d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .sub {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .theme-btn {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 3rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: 0.2s;
+        }
+
+        .theme-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* section */
+        .card {
+            background: var(--surface);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.1s ease;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1.4rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 1rem;
+            color: var(--primary);
+        }
+
+        .arabic-full {
+            background: var(--arabic-bg);
+            font-family: 'Amiri', serif;
+            font-size: 1.9rem;
+            line-height: 2.2rem;
+            text-align: right;
+            padding: 1.5rem;
+            border-radius: 1.2rem;
+            border-right: 4px solid var(--accent);
+            word-break: break-word;
+            margin-bottom: 0.5rem;
+        }
+
+        /* word grid */
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .word-tile {
+            background: var(--surface-card);
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+            transition: var(--transition);
+            border-left: 3px solid var(--primary);
+        }
+
+        .word-tile:hover {
+            background: var(--word-hover);
+            transform: translateY(-3px);
+        }
+
+        .arabic-word-xl {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #facc15;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .meaning-line {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .morph-note {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border-top: 1px dashed var(--border);
+            margin-top: 0.6rem;
+            padding-top: 0.5rem;
+        }
+
+        .full-translate {
+            background: rgba(245, 158, 11, 0.08);
+            padding: 1.3rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* table */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .styled-table th {
+            background: var(--primary-dark);
+            color: white;
+            padding: 12px 10px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .styled-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .styled-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .arabic-highlight {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #facc15;
+        }
+
+        /* footer */
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            .arabic-full {
+                font-size: 1.5rem;
+            }
+            .word-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="glass-header">
+            <h1><i class="fas fa-hands-praying"></i> দোয়ায়ে কুনুত</h1>
+            <div class="sub">আরবি → বাংলা শব্দার্থ ও ক্রিয়াপদের সারণি</div>
+            <button class="theme-btn" id="themeToggler"><i class="fas fa-moon"></i> ডার্ক মোড</button>
+        </div>
+
+        <!-- সম্পূর্ণ দোয়া ও শব্দ বিশ্লেষণ -->
+        <div class="card">
+            <div class="section-title">
+                <i class="fas fa-quran"></i>
+                <span>দোয়ার মূল আরবি ও শব্দভিত্তিক অর্থ</span>
+            </div>
+            <div class="arabic-full">
+                اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، إِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، إِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، لَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى نَبِيِّنَا مُحَمَّدٍ
+            </div>
+
+            <!-- শব্দার্থ (আরবি টেবিল সাজানো) -->
+            <div class="word-grid">
+                <div class="word-tile"><div class="arabic-word-xl">اللَّهُمَّ</div><div class="meaning-line">হে আল্লাহ!</div><div class="morph-note">আল্লাহুম্মা : نداء (সম্বোধন)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">اهْدِنِي</div><div class="meaning-line">আমাকে হিদায়াত করুন</div><div class="morph-note">اهْدِ (পথ দেখাও) + نِي (আমাকে)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">فِيمَنْ</div><div class="meaning-line">যাদের মধ্যে</div><div class="morph-note">فِي + مَنْ (যারা)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">هَدَيْتَ</div><div class="meaning-line">আপনি সৎপথ প্রদর্শন করেছেন</div><div class="morph-note">মাজি মা'রুফ, দ্বিতীয় পুরুষ</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">وَعَافِنِي</div><div class="meaning-line">এবং আমাকে নিরাপত্তা দিন</div><div class="morph-note">عَافِ + نِي (আমাকে সুস্থ/নিরাপদ রাখুন)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">فِيمَنْ عَافَيْتَ</div><div class="meaning-line">যাদের আপনি নিরাপত্তা দিয়েছেন</div><div class="morph-note">عَافَيْتَ = আপনি আরাম/নিরাপত্তা দান করেছেন</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">وَتَوَلَّنِي</div><div class="meaning-line">এবং আমার অভিভাবক হোন</div><div class="morph-note">تَوَلَّ (দায়িত্ব নিন) + نِي</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">فِيمَنْ تَوَلَّيْتَ</div><div class="meaning-line">যাদের আপনি অভিভাবক করেছেন</div><div class="morph-note">تَوَلَّيْتَ (তত্ত্বাবধান করেছেন)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">وَبَارِكْ لِي</div><div class="meaning-line">আমার জন্য বরকত দিন</div><div class="morph-note">بَارِكْ (বরকত দান) + لِي</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">فِيمَا أَعْطَيْتَ</div><div class="meaning-line">যা কিছু আপনি দান করেছেন</div><div class="morph-note">أَعْطَيْتَ (তুমি দান করেছ)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">وَقِنِي شَرَّ</div><div class="meaning-line">এবং আমাকে অকল্যাণ থেকে রক্ষা করুন</div><div class="morph-note">قِنِي (রক্ষা কর) + شَرَّ (অমঙ্গল)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">مَا قَضَيْتَ</div><div class="meaning-line">যা আপনি নির্ধারণ করেছেন</div><div class="morph-note">قَضَيْتَ (তাকদীর/ফয়সালা)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">إِنَّكَ تَقْضِي</div><div class="meaning-line">নিশ্চয় আপনি ফয়সালা করেন</div><div class="morph-note">تَقْضِي (مضارع) বিধান দেন</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">وَلَا يُقْضَى عَلَيْكَ</div><div class="meaning-line">এবং আপনার ওপর কোনো ফয়সালা জারি হয় না</div><div class="morph-note">يُقْضَى (প্যাসিভ) কেউ আপনার বিধান দিতে পারে না</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">إِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ</div><div class="meaning-line">নিশ্চয় আপনি যাকে বন্ধুরূপে গ্রহণ করেন তিনি অপমানিত হন না</div><div class="morph-note">وَالَيْتَ = বন্ধুত্ব/অভিভাবকত্ব করা</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">وَلَا يَعِزُّ مَنْ عَادَيْتَ</div><div class="meaning-line">এবং যার সাথে আপনি শত্রুতা করেন তিনি সম্মানিত হন না</div><div class="morph-note">عَادَيْتَ = শত্রুতা করা</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">تَبَارَكْتَ رَبَّنَا</div><div class="meaning-line">তুমি বরকতময়, হে আমাদের রব</div><div class="morph-note">تَبَارَكْتَ (বরকত ও কল্যাণময়)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">وَتَعَالَيْتَ</div><div class="meaning-line">এবং তুমি অতি উচ্চ</div><div class="morph-note">تعاليت (মহিমান্বিত, উচ্চ)</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">لَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ</div><div class="meaning-line">তোমার থেকে আশ্রয়স্থল নেই, কিন্তু তোমার দিকেই (পালানো যায়)</div><div class="morph-note">মুক্তির জায়গা নেই শুধু তোমার কাছে</div></div>
+                <div class="word-tile"><div class="arabic-word-xl">وَصَلَّى اللَّهُ عَلَى نَبِيِّنَا مُحَمَّدٍ</div><div class="meaning-line">আল্লাহ আমাদের নবী মুহাম্মদের উপর রহমত বর্ষণ করুন</div><div class="morph-note">দরূদ ও সালাম</div></div>
+            </div>
+
+            <div class="full-translate">
+                <i class="fas fa-language" style="margin-right: 8px; color: var(--accent);"></i>
+                <strong>পূর্ণাঙ্গ বাংলা অনুবাদ:</strong><br>
+                “হে আল্লাহ! আপনি যাদেরকে হিদায়াত দিয়েছেন তাদের মধ্যে আমাকেও হিদায়াত দিন। যাদেরকে নিরাপত্তা দিয়েছেন তাদের মধ্যে আমাকেও নিরাপত্তা দিন। যাদের অভিভাবকত্ব গ্রহণ করেছেন তাদের মধ্যে আমার অভিভাবকত্ব গ্রহণ করুন। আপনি আমাকে যা দিয়েছেন তাতে বরকত দিন। আপনি যা ভাগ্যে লিখেছেন তার অনিষ্ট থেকে আমাকে রক্ষা করুন। নিশ্চয় আপনি ফয়সালা করেন আর আপনার বিরুদ্ধে কোনো ফয়সালা হয় না। আপনি যার বন্ধুত্ব করেন তিনি অপমানিত হন না, আর যার সাথে শত্রুতা করেন তিনি সম্মানিত হন না। হে আমাদের রব! আপনি পবিত্র ও বরকতময় ও সুমহান। আপনার শাস্তি থেকে আপনার কাছেই আশ্রয় স্থল। আর আমাদের নবী মুহাম্মদের উপর আল্লাহর রহমত বর্ষিত হোক।”
+            </div>
+        </div>
+
+        <!-- ক্রিয়া রূপ তুলনামূলক সারণি (আরবি ক্রিয়া ও বাংলা অর্থ) -->
+        <div class="card">
+            <div class="section-title">
+                <i class="fas fa-table-list"></i>
+                <span>মূল ক্রিয়াপদ : আরবি ও অর্থের তুলনামূলক বিশ্লেষণ</span>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="styled-table">
+                    <thead>
+                        <tr><th>আরবি ক্রিয়া (মূল/দোয়া থেকে)</th><th>বাংলা অর্থ</th><th>ক্রিয়ার ধরন / ব্যাখ্যা</th><th>দোয়ায় প্রয়োগ</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="arabic-highlight">اهْدِنِي</td><td>আমাকে সৎপথ দেখাও</td><td>প্রার্থনা মূলক, ৩য় পুরুষের জন্য ‘হিদায়াত’ চাওয়া</td><td>اللَّهُمَّ اهْدِنِي</td></tr>
+                        <tr><td class="arabic-highlight">عَافِنِي</td><td>আমাকে নিরাপদ/সুস্থ রাখুন</td><td>عافية (কল্যাণ, নিরাপত্তা) দান করুন</td><td>وَعَافِنِي فِيمَنْ عَافَيْتَ</td></tr>
+                        <tr><td class="arabic-highlight">تَوَلَّنِي</td><td>আমার অভিভাবক হোন</td><td>تَوَلَّى (দায়িত্ব নেওয়া, তত্ত্বাবধান করা)</td><td>وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ</td></tr>
+                        <tr><td class="arabic-highlight">بَارِكْ لِي</td><td>আমার জন্য বরকত দিন</td><td>بَرَكَة (প্রাচুর্য, বৃদ্ধি, কল্যাণ)</td><td>وَبَارِكْ لِي فِيمَا أَعْطَيْتَ</td></tr>
+                        <tr><td class="arabic-highlight">قِنِي</td><td>আমাকে রক্ষা কর</td><td>وِقَايَة (বিপদ, ক্ষতি থেকে বাঁচানো)</td><td>وَقِنِي شَرَّ مَا قَضَيْتَ</td></tr>
+                        <tr><td class="arabic-highlight">تَقْضِي</td><td>তুমি ফয়সালা কর / নির্ধারণ কর</td><td>قَضَاء (হুকুম, তাকদীর নির্ধারণ)</td><td>إِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ</td></tr>
+                        <tr><td class="arabic-highlight">يَذِلُّ</td><td>অপমানিত হয়</td><td>ذِلَّة (লাঞ্ছনা, হীনতা)</td><td>لَا يَذِلُّ مَنْ وَالَيْتَ</td></tr>
+                        <tr><td class="arabic-highlight">يَعِزُّ</td><td>সম্মানিত হয়</td><td>عِزَّة (মর্যাদা, শক্তি)</td><td>وَلَا يَعِزُّ مَنْ عَادَيْتَ</td></tr>
+                        <tr><td class="arabic-highlight">وَالَيْتَ</td><td>তুমি বন্ধুত্ব করেছ / অভিভাবকত্ব করেছ</td><td>وِلَايَة (বন্ধুত্ব, সহায়তা)</td><td>مَنْ وَالَيْتَ</td></tr>
+                        <tr><td class="arabic-highlight">عَادَيْتَ</td><td>তুমি শত্রুতা করেছ</td><td>عَدَاوَة (বৈরিতা)</td><td>مَنْ عَادَيْتَ</td></tr>
+                        <tr><td class="arabic-highlight">تَبَارَكْتَ</td><td>তুমি বরকতময়, মহান</td><td>بَرَكَة, বড়ত্ব ও কল্যাণ প্রকাশ</td><td>تَبَارَكْتَ رَبَّنَا</td></tr>
+                        <tr><td class="arabic-highlight">تَعَالَيْتَ</td><td>তুমি সর্বোচ্চ, মহিমাময়</td><td>উচ্চতা, গুণগত শ্রেষ্ঠত্ব</td><td>وَتَعَالَيْتَ</td></tr>
+                        <tr><td class="arabic-highlight">صَلَّى اللَّهُ</td><td>আল্লাহ রহমত বর্ষণ করুন</td><td>সালাত ও দরূদ প্রার্থনা</td><td>وَصَلَّى اللَّهُ عَلَى نَبِيِّنَا</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.85rem; background: var(--surface-card); padding: 0.8rem; border-radius: 0.9rem;">
+                <i class="fas fa-info-circle"></i> টীকা: উপর্যুক্ত ক্রিয়াগুলো মূল দোয়ার শব্দানুযায়ী। প্রতিটি ক্রিয়া আরবি ব্যাকরণ অনুযায়ী সরাসরি প্রার্থনার ফর্ম (মুযারি, আমর অথবা মাজি)। দোয়ায়ে কুনুত বিতর সালাতের বিশেষ দোয়া।
+            </div>
+        </div>
+
+        <!-- সংক্ষিপ্ত রেফারেন্স সারণি : আভিধানিক ক্রম -->
+        <div class="card">
+            <div class="section-title">
+                <i class="fas fa-grip-lines-vertical"></i>
+                <span>শব্দক্রম অনুযায়ী আরবি → বাংলা (দ্রুত দৃষ্টিপাত)</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: flex-start;">
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">اللَّهُمَّ</span> : হে আল্লাহ</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">اهْدِنِي</span> : আমাকে পথ দেখাও</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">عَافِنِي</span> : আমাকে নিরাপত্তা দাও</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">تَوَلَّنِي</span> : আমার দায়িত্ব নাও</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">بَارِكْ لِي</span> : আমার জন্য বরকত দাও</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">قِنِي</span> : আমাকে রক্ষা কর</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">تَقْضِي</span> : তুমি ফয়সালাকারী</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">لا يَذِلُّ</span> : লাঞ্ছিত হয় না</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">لا يَعِزُّ</span> : সম্মানিত হয় না</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">تَبَارَكْتَ</span> : তুমি বরকতময়</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">لا مَنْجَا</span> : কোনো আশ্রয় নেই</span>
+                <span style="background: var(--surface-card); padding: 0.3rem 1rem; border-radius: 30px;"><span class="arabic-highlight">صَلَّى اللَّهُ عَلَيْهِ</span> : আল্লাহর রহমত</span>
+            </div>
+            <div class="full-translate" style="margin-top: 1.2rem;">
+                <i class="fas fa-lightbulb"></i> <strong>মর্মকথা:</strong> দোয়ায়ে কুনুত আল্লাহর নৈকট্য, হিদায়াত, নিরাপত্তা, তাকদীরের প্রতি সন্তুষ্টি ও একমাত্র আল্লাহর ওপর ভরসার অনন্য শিক্ষা বহন করে। পাশাপাশি নবুওয়াতের প্রতি ভালোবাসা।
+            </div>
+        </div>
+
+        <div class="footer">
+            <i class="fas fa-book-open"></i> দোয়ায়ে কুনুত (বিতর নামাযের দোয়া) | শব্দে শব্দে কুরআনী দোয়া শিক্ষা | আলহামদুলিল্লাহ
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const themeBtn = document.getElementById('themeToggler');
+            const icon = themeBtn.querySelector('i');
+            
+            function setTheme(theme) {
+                document.body.classList.remove('light', 'dark');
+                if (theme === 'light') {
+                    document.body.classList.add('light');
+                    icon.className = 'fas fa-sun';
+                    themeBtn.innerHTML = '<i class="fas fa-sun"></i> লাইট মোড';
+                    themeBtn.prepend(icon);
+                } else {
+                    document.body.classList.add('dark');
+                    icon.className = 'fas fa-moon';
+                    themeBtn.innerHTML = '<i class="fas fa-moon"></i> ডার্ক মোড';
+                    themeBtn.prepend(icon);
+                }
+                localStorage.setItem('duaTheme', theme);
+            }
+            
+            const saved = localStorage.getItem('duaTheme');
+            if (saved === 'light') {
+                setTheme('light');
+            } else if (saved === 'dark') {
+                setTheme('dark');
+            } else {
+                // default dark
+                document.body.classList.add('dark');
+                icon.className = 'fas fa-moon';
+                themeBtn.innerHTML = '<i class="fas fa-moon"></i> ডার্ক মোড';
+                themeBtn.prepend(icon);
+            }
+            
+            themeBtn.addEventListener('click', () => {
+                const isLight = document.body.classList.contains('light');
+                if (isLight) {
+                    setTheme('dark');
+                } else {
+                    setTheme('light');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নামাজের দোয়া ও সানা | Prayer Dua and Sana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-dark: #111827;
+            --card-light: #ffffff;
+            --card-dark: #1f2937;
+            --header-bg: #101938;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            padding: 2rem;
+        }
+
+        body[data-theme="dark"] {
+            background-color: var(--bg-dark);
+            color: #f3f4f6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--header-bg);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .section {
+            background-color: var(--card-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        body[data-theme="dark"] .section {
+            background-color: var(--card-dark);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body[data-theme="dark"] .section-title {
+            color: var(--primary-light);
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            text-align: right;
+            line-height: 2;
+            padding: 1.5rem;
+            background-color: rgba(59, 130, 246, 0.08);
+            border-radius: var(--border-radius);
+            border-right: 4px solid var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        body[data-theme="dark"] .arabic-text {
+            background-color: rgba(59, 130, 246, 0.12);
+            color: #dbeafe;
+        }
+
+        .word-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .word-card {
+            background-color: rgba(59, 130, 246, 0.1);
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .word-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .word-card-title {
+            font-size: 1.5rem;
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body[data-theme="dark"] .word-card-title {
+            color: var(--primary-light);
+        }
+
+        .meaning-list {
+            list-style-type: none;
+        }
+
+        .meaning-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #d1d5db;
+        }
+
+        body[data-theme="dark"] .meaning-list li {
+            border-bottom: 1px dashed #4b5563;
+        }
+
+        .meaning-list li:last-child {
+            border-bottom: none;
+        }
+
+        .full-translation {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: rgba(245, 158, 11, 0.1);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent);
+        }
+
+        .translation-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body[data-theme="dark"] .translation-title {
+            color: var(--primary-light);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        body[data-theme="dark"] .footer {
+            color: #d1d5db;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .arabic-text {
+                font-size: 1.8rem;
+                padding: 1rem;
+            }
+            
+            .word-breakdown {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .arabic-text {
+                font-size: 1.5rem;
+            }
+            
+            .word-card-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="container">
+        <header>
+            <h1>নামাজের দোয়া ও সানা</h1>
+            <p>আরবি থেকে বাংলা শব্দার্থ বিশ্লেষণ</p>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i> থিম পরিবর্তন
+            </button>
+        </header>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-pray"></i> নামাজের দোয়া</h2>
+            <div class="arabic-text">
+                إِنِّي وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَوتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ
+            </div>
+            
+            <div class="word-breakdown">
+                <div class="word-card">
+                    <h3 class="word-card-title">إِنِّي</h3>
+                    <ul class="meaning-list">
+                        <li>নিশ্চয় আমি</li>
+                        <li>إِنّ (নিশ্চয়) + ي (আমি)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَجَّهْتُ</h3>
+                    <ul class="meaning-list">
+                        <li>আমি মুখ ফিরালাম</li>
+                        <li>ওয়াজ্জাহতু - আমি নির্দেশ করলাম/ফিরালাম</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَجْهِي</h3>
+                    <ul class="meaning-list">
+                        <li>আমার মুখ</li>
+                        <li>وَجْهٌ (মুখ) + ي (আমার)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">لِلَّذِي</h3>
+                    <ul class="meaning-list">
+                        <li>দিকে যিনি</li>
+                        <li>لِ (জন্য/প্রতি/দিকে) + الَّذِي (যিনি/যে)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">فَطَرَ</h3>
+                    <ul class="meaning-list">
+                        <li>সৃষ্টি করেছেন</li>
+                        <li>ফাটারা - সৃষ্টি করা, উদ্ভাবন করা</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">السَّمَوتِ</h3>
+                    <ul class="meaning-list">
+                        <li>আকাশসমূহ</li>
+                        <li>سَمَاءُ (আকাশ) এর বহুবচন</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">الْأَرْضَ</h3>
+                    <ul class="meaning-list">
+                        <li>পৃথিবী, জমিন, মাটি</li>
+                        <li>আরদুন - পৃথিবী, ভূমি</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">حَنِيفًا</h3>
+                    <ul class="meaning-list">
+                        <li>একনিষ্ঠভাবে</li>
+                        <li>হানীফান - একনিষ্ঠ, খাঁটি, নিষ্ঠাবান</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَمَا أَنَا</h3>
+                    <ul class="meaning-list">
+                        <li>এবং আমি নই</li>
+                        <li>وَ (এবং) + مَا (না) + أَنَا (আমি)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">مِنَ الْمُشْرِكِينَ</h3>
+                    <ul class="meaning-list">
+                        <li>মুশরিকদের থেকে</li>
+                        <li>مِنَ (থেকে) + الْمُشْرِكِينَ (মুশরিকদের)</li>
+                        <li>مُشْرِكٌ (মুশরিক, মূর্তিপূজারী, শরিককারী) এর বহুবচন</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="full-translation">
+                <h3 class="translation-title"><i class="fas fa-language"></i> সম্পূর্ণ বাংলা অনুবাদ</h3>
+                <p>নিশ্চয়ই আমি আমার মুখ ফিরিয়েছি তাঁর দিকে, যিনি আকাশমণ্ডলী ও পৃথিবী সৃষ্টি করেছেন, একনিষ্ঠভাবে এবং আমি মুশরিকদের অন্তর্ভুক্ত নই।</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-star"></i> সানা (প্রারম্ভিক দোয়া)</h2>
+            <div class="arabic-text">
+                سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ
+            </div>
+            
+            <div class="word-breakdown">
+                <div class="word-card">
+                    <h3 class="word-card-title">سُبْحَانَكَ</h3>
+                    <ul class="meaning-list">
+                        <li>আপনার পবিত্রতা</li>
+                        <li>সুবহানাকা - আপনি পবিত্র/নির্দোষ</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">اللَّهُمَّ</h3>
+                    <ul class="meaning-list">
+                        <li>হে আল্লাহ!</li>
+                        <li>আল্লাহুম্মা - হে আল্লাহ!</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَبِحَمْدِكَ</h3>
+                    <ul class="meaning-list">
+                        <li>এবং আপনার প্রশংসা</li>
+                        <li>وَ (এবং) + بِ (সাথে) + حَمْدِ (প্রশংসা) + كَ (আপনার)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَتَبَارَكَ</h3>
+                    <ul class="meaning-list">
+                        <li>এবং বরকতময়</li>
+                        <li>وَ (এবং) + تَبَارَكَ (বরকতময়)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">اسْمُكَ</h3>
+                    <ul class="meaning-list">
+                        <li>আপনার নাম</li>
+                        <li>اسْمٌ (নাম) + كَ (আপনার)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَتَعَالَى</h3>
+                    <ul class="meaning-list">
+                        <li>এবং সুউচ্চ</li>
+                        <li>وَ (এবং) + تَعَالَى (সুউচ্চ, মহান)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">جَدُّكَ</h3>
+                    <ul class="meaning-list">
+                        <li>আপনার মর্যাদা</li>
+                        <li>جَدٌّ (মর্যাদা, সম্মান) + كَ (আপনার)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَلَا إِلَهَ</h3>
+                    <ul class="meaning-list">
+                        <li>এবং নেই কোনো উপাস্য</li>
+                        <li>وَ (এবং) + لَا (না) + إِلَهَ (ইলাহ/উপাস্য)</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">غَيْرُكَ</h3>
+                    <ul class="meaning-list">
+                        <li>আপনি ছাড়া</li>
+                        <li>غَيْرُ (ছাড়া) + كَ (আপনি)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="full-translation">
+                <h3 class="translation-title"><i class="fas fa-language"></i> সম্পূর্ণ বাংলা অনুবাদ</h3>
+                <p>হে আল্লাহ! আমি আপনার পবিত্রতা বর্ণনা করছি এবং আপনার প্রশংসা করছি। আপনার নাম বরকতময় এবং আপনার মর্যাদা সর্বোচ্চ। আপনি ছাড়া কোনো উপাস্য নেই।</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© ২০২৩ নামাজের দোয়া ও সানা | সকল права защищены</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            const newTheme = current === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            
+            // Update button icon
+            const themeIcon = document.querySelector('.theme-toggle i');
+            if (newTheme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+            }
+            
+            // Save preference
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Load saved theme preference
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+                const themeIcon = document.querySelector('.theme-toggle i');
+                if (savedTheme === 'dark') {
+                    themeIcon.className = 'fas fa-sun';
+                } else {
+                    themeIcon.className = 'fas fa-moon';
+                }
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+        });
+    </script>
+</body>
+</html>

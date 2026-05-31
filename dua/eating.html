@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>খাবার ও পানীয়ের দোয়া | Food and Drink Dua</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #2563eb;
+            --accent: #f59e0b;
+            --text-primary: #f3f4f6;
+            --text-secondary: #d1d5db;
+            --bg-dark: #111827;
+            --bg-darker: #0a0f1c;
+            --card-dark: #1f2937;
+            --card-darker: #172033;
+            --header-bg: #101938;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--header-bg);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .section {
+            background-color: var(--card-dark);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-light);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            text-align: right;
+            line-height: 2;
+            padding: 1.5rem;
+            background-color: rgba(59, 130, 246, 0.12);
+            border-radius: var(--border-radius);
+            border-right: 4px solid var(--primary);
+            margin-bottom: 1.5rem;
+            color: #dbeafe;
+        }
+
+        .word-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .word-card {
+            background-color: var(--card-darker);
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .word-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .word-card-title {
+            font-size: 1.5rem;
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meaning-list {
+            list-style-type: none;
+        }
+
+        .meaning-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #4b5563;
+        }
+
+        .meaning-list li:last-child {
+            border-bottom: none;
+        }
+
+        .singular-plural {
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .singular-plural-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-light);
+        }
+
+        .full-translation {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: rgba(245, 158, 11, 0.15);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent);
+        }
+
+        .translation-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-table th {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #4b5563;
+            background-color: var(--card-darker);
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .arabic-word {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .highlight {
+            background-color: rgba(245, 158, 11, 0.3);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: #d1d5db;
+            font-size: 0.9rem;
+        }
+
+        .reference {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .arabic-text {
+                font-size: 1.8rem;
+                padding: 1rem;
+            }
+            
+            .word-breakdown {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            .comparison-table th, 
+            .comparison-table td {
+                padding: 0.7rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .arabic-text {
+                font-size: 1.5rem;
+            }
+            
+            .word-card-title {
+                font-size: 1.2rem;
+            }
+            
+            .arabic-word {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <div class="container">
+        <header>
+            <h1>খাবার ও পানীয়ের দোয়া</h1>
+            <p>আরবি থেকে বাংলা শব্দার্থ বিশ্লেষণ</p>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-sun"></i> থিম পরিবর্তন
+            </button>
+        </header>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-utensils"></i> খাবার শুরু করার দোয়া</h2>
+            <div class="arabic-text">
+                بِسْمِ اللَّهِ
+            </div>
+            
+            <div class="word-breakdown">
+                <div class="word-card">
+                    <h3 class="word-card-title">بِسْمِ</h3>
+                    <ul class="meaning-list">
+                        <li>নামে</li>
+                        <li>বিস্মি - নাম সহ, নাম দ্বারা</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">اللَّهِ</h3>
+                    <ul class="meaning-list">
+                        <li>আল্লাহর</li>
+                        <li>আল্লাহ - একমাত্র সৃষ্টিকর্তা</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="full-translation">
+                <h3 class="translation-title"><i class="fas fa-language"></i> বাংলা অনুবাদ</h3>
+                <p>আল্লাহর নামে (শুরু করছি)।</p>
+                <p class="reference">[1] আবু দাউদ, তিরমিজি</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-utensils"></i> শুরুতে বলতে ভুলে গেলে</h2>
+            <div class="arabic-text">
+                بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ
+            </div>
+            
+            <div class="word-breakdown">
+                <div class="word-card">
+                    <h3 class="word-card-title">فِي</h3>
+                    <ul class="meaning-list">
+                        <li>মধ্যে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">أَوَّلِهِ</h3>
+                    <ul class="meaning-list">
+                        <li>এর শুরু</li>
+                        <li>আওওয়ালুহু - এর প্রথম</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَ</h3>
+                    <ul class="meaning-list">
+                        <li>এবং</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">آخِرِهِ</h3>
+                    <ul class="meaning-list">
+                        <li>এর শেষ</li>
+                        <li>আখিরুহু - এর শেষ</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="full-translation">
+                <h3 class="translation-title"><i class="fas fa-language"></i> বাংলা অনুবাদ</h3>
+                <p>এর শুরু ও শেষ আল্লাহর নামে।</p>
+                <p class="reference">[1] আবু দাউদ, তিরমিজি</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-utensils"></i> খাবার শেষের দোয়া</h2>
+            <div class="arabic-text">
+                اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ
+            </div>
+            
+            <div class="word-breakdown">
+                <div class="word-card">
+                    <h3 class="word-card-title">اللَّهُمَّ</h3>
+                    <ul class="meaning-list">
+                        <li>হে আল্লাহ!</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">بَارِكْ</h3>
+                    <ul class="meaning-list">
+                        <li>বরকত দান করুন</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">لَنَا</h3>
+                    <ul class="meaning-list">
+                        <li>আমাদের জন্য</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">فِيهِ</h3>
+                    <ul class="meaning-list">
+                        <li>এতে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَأَطْعِمْنَا</h3>
+                    <ul class="meaning-list">
+                        <li>এবং আমাদেরকে খাওয়ান</li>
+                        <li>ওয়া আত'ইমনা - এবং আমাদেরকে খাদ্য দান করুন</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">خَيْراً</h3>
+                    <ul class="meaning-list">
+                        <li>উত্তম</li>
+                        <li>খাইরান - ভালো, উত্তম</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">مِنْهُ</h3>
+                    <ul class="meaning-list">
+                        <li>এর চেয়ে</li>
+                        <li>মিনহু - এটি থেকে</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="full-translation">
+                <h3 class="translation-title"><i class="fas fa-language"></i> বাংলা অনুবাদ</h3>
+                <p>হে আল্লাহ! আপনি আমাদেরকে এই খাদ্যে বরকত দিন এবং এর চেয়েও উত্তম খাদ্য আহার করান।</p>
+                <p class="reference">[2] তিরমিজি, আবু দাউদ</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-glass-whiskey"></i> দুধ পান করার দোয়া</h2>
+            <div class="arabic-text">
+                اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ
+            </div>
+            
+            <div class="word-breakdown">
+                <div class="word-card">
+                    <h3 class="word-card-title">وَزِدْنَا</h3>
+                    <ul class="meaning-list">
+                        <li>এবং আমাদেরকে বৃদ্ধি করুন</li>
+                        <li>ওয়া জিদনা - এবং আমাদেরকে বৃদ্ধি করুন</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">مِنْهُ</h3>
+                    <ul class="meaning-list">
+                        <li>এটি থেকে</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="full-translation">
+                <h3 class="translation-title"><i class="fas fa-language"></i> বাংলা অনুবাদ</h3>
+                <p>হে আল্লাহ! আপনি আমাদেরকে এই খাদ্যে বরকত দিন এবং আমাদেরকে তা থেকে আরও বেশি দিন।</p>
+                <p class="reference">[2] তিরমিজি</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-table"></i> ক্রিয়া রূপ তুলনামূলক তালিকা</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>আরবি ক্রিয়া</th>
+                        <th>বাংলা অর্থ</th>
+                        <th>ব্যবহার</th>
+                        <th>বাক্যে উদাহরণ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="arabic-word">بَارِكْ</td>
+                        <td>বরকত দান করুন! (আজ্ঞাসূচক)</td>
+                        <td>দোয়া বা প্রার্থনায়</td>
+                        <td class="arabic-word">اللَّهُمَّ بَارِكْ لَنَا فِيهِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-word">أَطْعِمْنَا</td>
+                        <td>আমাদেরকে খাওয়ান! (আজ্ঞাসূচক)</td>
+                        <td>দোয়া বা প্রার্থনায়</td>
+                        <td class="arabic-word">وَأَطْعِمْنَا خَيْراً مِنْهُ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-word">زِدْنَا</td>
+                        <td>আমাদেরকে বৃদ্ধি করুন! (আজ্ঞাসূচক)</td>
+                        <td>দোয়া বা প্রার্থনায়</td>
+                        <td class="arabic-word">وَزِدْنَا مِنْهُ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>© ২০২৩ খাবার ও পানীয়ের দোয়া | সকল права защищены</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            
+            // Update button icon
+            const themeIcon = document.querySelector('.theme-toggle i');
+            if (newTheme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+            }
+            
+            // Save preference
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Load saved theme preference
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+                const themeIcon = document.querySelector('.theme-toggle i');
+                if (savedTheme === 'dark') {
+                    themeIcon.className = 'fas fa-sun';
+                } else {
+                    themeIcon.className = 'fas fa-moon';
+                }
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+        });
+    </script>
+</body>
+</html>

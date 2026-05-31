@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কোরআনিক দু'আ</title>
+    <style>
+        :root {
+            --bg-light: #fdfdfd;
+            --text-light: #1a1a1a;
+            --card-light: #ffffff;
+            --bg-dark: #1c1c1c;
+            --text-dark: #f9f9f9;
+            --card-dark: #2a2a2a;
+            --primary: #4caf50;
+        }
+
+        body[data-theme="light"] {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        body[data-theme="dark"] {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        aside {
+            width: 260px;
+            padding: 1rem;
+            background-color: #202c3b;
+            color: white;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        aside h2 {
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .category-item {
+            background: none;
+            border: none;
+            color: white;
+            text-align: left;
+            width: 100%;
+            padding: 0.5rem 0.25rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .category-item:hover,
+        .category-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        header {
+            padding: 1rem;
+            background-color: #2f3e4e;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-panel {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .settings-panel label {
+            font-size: 0.9rem;
+        }
+
+        main {
+            flex-grow: 1;
+            padding: 1rem 2rem;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .verse-block {
+            background-color: var(--card-light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        body[data-theme="dark"] .verse-block {
+            background-color: var(--card-dark);
+        }
+
+        .verse-arabic {
+            font-size: 1.8rem;
+            color: #2ecc71;
+            margin-bottom: 0.5rem;
+        }
+
+        .verse-translation {
+            font-size: 1.1rem;
+        }
+
+        .verse-reference {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: gray;
+        }
+
+        .verse-block hr {
+            margin-top: 1.5rem;
+            border: none;
+            border-top: 1px solid #ccc;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .pagination button {
+            background-color: var(--primary);
+            border: none;
+            color: white;
+            padding: 0.5rem 0.8rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <aside>
+        <h2>বিভাগসমূহ</h2>
+        <button class="category-item" onclick="selectCategory('patience')">ধৈর্য</button>
+        <button class="category-item" onclick="selectCategory('forgiveness')">ক্ষমা</button>
+        <button class="category-item" onclick="selectCategory('guidance')">পথপ্রদর্শন</button>
+    </aside>
+
+    <div style="flex-grow: 1;">
+        <header>
+            <h1>কোরআনিক দু'আ</h1>
+            <div class="settings-panel">
+                <label>ফন্ট: <input type="range" id="fontSize" min="14" max="28" value="16" oninput="adjustFontSize(this.value)"></label>
+                <button onclick="toggleTheme()">🌗 থিম পরিবর্তন</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="duasContainer"></div>
+            <div class="pagination" id="pagination"></div>
+        </main>
+    </div>
+
+    <script>
+        const duas = {
+            patience: [
+                { arabic: "لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ", translation: "হে আমাদের প্রতিপালক, আমাদের উপর ধৈর্য বর্ষণ কর।", reference: "আল-বাকারা (2:250)" },
+                { arabic: "وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ", translation: "ধৈর্য ধারণ কর, ধৈর্য তো আল্লাহর সাহায্যেই আসে।", reference: "আন-নাহল (16:127)" },
+                { arabic: "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", translation: "নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন।", reference: "আল-বাকারা (2:153)" }
+            ],
+            forgiveness: [
+                { arabic: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ", translation: "হে আমার প্রতিপালক, আমাকে এবং আমার পিতা-মাতাকে ক্ষমা করো।", reference: "ইব্রাহিম (14:41)" },
+                { arabic: "رَبَّنَا اغْفِرْ لَنَا", translation: "হে আমাদের প্রতিপালক, আমাদের ক্ষমা করো।", reference: "আল-ইমরান (3:193)" }
+            ],
+            guidance: [
+                { arabic: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", translation: "আমাদেরকে সরল পথ প্রদর্শন কর।", reference: "আল-ফাতিহা (1:6)" },
+                { arabic: "رَبِّ زِدْنِي عِلْمًا", translation: "হে আমার রব, আমার জ্ঞান বৃদ্ধি কর।", reference: "ত্ব-হা (20:114)" }
+            ]
+        };
+
+        const ITEMS_PER_PAGE = 2;
+        let currentCategory = "";
+
+        function selectCategory(category) {
+            currentCategory = category;
+            showDuas(1);
+            document.querySelectorAll('.category-item').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.category-item[onclick*='${category}']`).classList.add('active');
+        }
+
+        function showDuas(page = 1) {
+            const container = document.getElementById('duasContainer');
+            const pagination = document.getElementById('pagination');
+            container.innerHTML = '';
+            pagination.innerHTML = '';
+
+            if (duas[currentCategory]) {
+                const start = (page - 1) * ITEMS_PER_PAGE;
+                const end = start + ITEMS_PER_PAGE;
+                const paginated = duas[currentCategory].slice(start, end);
+
+                paginated.forEach(dua => {
+                    const block = document.createElement('div');
+                    block.className = 'verse-block';
+                    block.innerHTML = `
+                        <div class="verse-arabic">${dua.arabic}</div>
+                        <div class="verse-translation">${dua.translation}</div>
+                        <div class="verse-reference">${dua.reference}</div>
+                        <hr>
+                    `;
+                    container.appendChild(block);
+                });
+
+                const totalPages = Math.ceil(duas[currentCategory].length / ITEMS_PER_PAGE);
+                for (let i = 1; i <= totalPages; i++) {
+                    const btn = document.createElement('button');
+                    btn.textContent = i;
+                    btn.onclick = () => showDuas(i);
+                    pagination.appendChild(btn);
+                }
+            }
+        }
+
+        function adjustFontSize(size) {
+            document.querySelectorAll('.verse-block *').forEach(el => {
+                el.style.fontSize = size + 'px';
+            });
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            body.setAttribute('data-theme', current === 'light' ? 'dark' : 'light');
+        }
+
+        // Load default
+        selectCategory('patience');
+    </script>
+</body>
+</html>

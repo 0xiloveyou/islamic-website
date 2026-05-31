@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আয়াতুল কুরসি | Ayatul Kursi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-dark: #111827;
+            --card-light: #ffffff;
+            --card-dark: #1f2937;
+            --header-bg: #101938;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            padding: 2rem;
+        }
+
+        body[data-theme="dark"] {
+            background-color: var(--bg-dark);
+            color: #f3f4f6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--header-bg);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .section {
+            background-color: var(--card-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        body[data-theme="dark"] .section {
+            background-color: var(--card-dark);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body[data-theme="dark"] .section-title {
+            color: var(--primary-light);
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            text-align: right;
+            line-height: 2;
+            padding: 1.5rem;
+            background-color: rgba(59, 130, 246, 0.08);
+            border-radius: var(--border-radius);
+            border-right: 4px solid var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        body[data-theme="dark"] .arabic-text {
+            background-color: rgba(59, 130, 246, 0.12);
+            color: #dbeafe;
+        }
+
+        .word-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .word-card {
+            background-color: rgba(59, 130, 246, 0.1);
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .word-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .word-card-title {
+            font-size: 1.5rem;
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body[data-theme="dark"] .word-card-title {
+            color: var(--primary-light);
+        }
+
+        .meaning-list {
+            list-style-type: none;
+        }
+
+        .meaning-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #d1d5db;
+        }
+
+        body[data-theme="dark"] .meaning-list li {
+            border-bottom: 1px dashed #4b5563;
+        }
+
+        .meaning-list li:last-child {
+            border-bottom: none;
+        }
+
+        .singular-plural {
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body[data-theme="dark"] .singular-plural {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .singular-plural-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        body[data-theme="dark"] .singular-plural-title {
+            color: var(--primary-light);
+        }
+
+        .special-note {
+            margin-top: 0.8rem;
+            padding: 0.8rem;
+            background-color: rgba(245, 158, 11, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .special-note i {
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+
+        .full-translation {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: rgba(245, 158, 11, 0.1);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent);
+        }
+
+        .translation-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body[data-theme="dark"] .translation-title {
+            color: var(--primary-light);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        body[data-theme="dark"] .comparison-table td {
+            border-bottom: 1px solid #4b5563;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        body[data-theme="dark"] .comparison-table tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .arabic-word {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .highlight {
+            background-color: rgba(245, 158, 11, 0.3);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        body[data-theme="dark"] .footer {
+            color: #d1d5db;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .arabic-text {
+                font-size: 1.8rem;
+                padding: 1rem;
+            }
+            
+            .word-breakdown {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            .comparison-table th, 
+            .comparison-table td {
+                padding: 0.7rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .arabic-text {
+                font-size: 1.5rem;
+            }
+            
+            .word-card-title {
+                font-size: 1.2rem;
+            }
+            
+            .arabic-word {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="container">
+        <header>
+            <h1>আয়াতুল কুরসি</h1>
+            <p>আরবি থেকে বাংলা শব্দার্থ বিশ্লেষণ</p>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i> থিম পরিবর্তন
+            </button>
+        </header>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-pray"></i> আয়াতুল কুরসির全文</h2>
+            <div class="arabic-text">
+                اللهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ
+            </div>
+            
+            <div class="word-breakdown">
+                <div class="word-card">
+                    <h3 class="word-card-title">اللهُ</h3>
+                    <ul class="meaning-list">
+                        <li>আল্লাহ</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">لَا</h3>
+                    <ul class="meaning-list">
+                        <li>নেই</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">إِلَهَ</h3>
+                    <ul class="meaning-list">
+                        <li>কোনো উপাস্য</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">إِلَّا</h3>
+                    <ul class="meaning-list">
+                        <li>ব্যতীত</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">هُوَ</h3>
+                    <ul class="meaning-list">
+                        <li>তিনি</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">الْحَيُّ</h3>
+                    <ul class="meaning-list">
+                        <li>চিরঞ্জীব</li>
+                        <li>যিনি চিরকাল বেঁচে থাকেন</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">الْقَيُّومُ</h3>
+                    <ul class="meaning-list">
+                        <li>চিরস্থায়ী</li>
+                        <li>সজাগ, সবকিছুর ধারক</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">تَأْخُذُهُ</h3>
+                    <ul class="meaning-list">
+                        <li>তাঁকে স্পর্শ করে</li>
+                        <li>আঁকড়ে ধরে, চেপে ধরে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">سِنَةٌ</h3>
+                    <ul class="meaning-list">
+                        <li>তন্দ্রা</li>
+                        <li>অগভীর ঘুম</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَلَا</h3>
+                    <ul class="meaning-list">
+                        <li>এবং না</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">نَوْمٌ</h3>
+                    <ul class="meaning-list">
+                        <li>ঘুম</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">لَهُ</h3>
+                    <ul class="meaning-list">
+                        <li>তাঁর জন্য</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">مَا</h3>
+                    <ul class="meaning-list">
+                        <li>যা আছে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">فِي</h3>
+                    <ul class="meaning-list">
+                        <li>মধ্যে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">السَّمَاوَاتِ</h3>
+                    <ul class="meaning-list">
+                        <li>আকাশসমুহ</li>
+                    </ul>
+                    <div class="singular-plural">
+                        <div class="singular-plural-title">একবচন/বহুবচন:</div>
+                        <div>سَمَاءُ (একবচন) - السَّمَاوَاتِ (বহুবচন)</div>
+                        <div>আকাশ, আসমান</div>
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَمَا</h3>
+                    <ul class="meaning-list">
+                        <li>এবং যা আছে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">الْأَرْضِ</h3>
+                    <ul class="meaning-list">
+                        <li>মাটি, ভূপৃষ্ঠ, পৃথিবী</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">مَنْ</h3>
+                    <ul class="meaning-list">
+                        <li>কে, যে, কারা, যারা</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">ذَا</h3>
+                    <ul class="meaning-list">
+                        <li>সে (এমন সম্পন্ন)</li>
+                        <li>সেই</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">الَّذِي</h3>
+                    <ul class="meaning-list">
+                        <li>যে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">يَشْفَعُ</h3>
+                    <ul class="meaning-list">
+                        <li>সুপারিশ করবে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">عِنْدَهُ</h3>
+                    <ul class="meaning-list">
+                        <li>তাঁর নিকট</li>
+                        <li>কাছে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">بِإِذْنِهِ</h3>
+                    <ul class="meaning-list">
+                        <li>তাঁর আনুমতি</li>
+                        <li>সম্মতি</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">يَعْلَمُ</h3>
+                    <ul class="meaning-list">
+                        <li>জানেন</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">بَيْنَ أَيْدِيهِمْ</h3>
+                    <ul class="meaning-list">
+                        <li>তাদের সামনে</li>
+                    </ul>
+                    <div class="special-note">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>বিশেষ নোট:</strong> بَيْنَ+ أَيْدِي ⓘ যেখানে একত্রে ব্যবহৃত হয়, সেখানে 'সামনে' অর্থ প্রদান করে
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">خَلْفَهُمْ</h3>
+                    <ul class="meaning-list">
+                        <li>তাদের পিছনে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">يُحِيطُونَ</h3>
+                    <ul class="meaning-list">
+                        <li>আয়ত্ত করে</li>
+                        <li>উপলব্ধি করে পারে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">بِشَيْءٍ</h3>
+                    <ul class="meaning-list">
+                        <li>জিনিস, কিছু</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">عِلْمِهِ</h3>
+                    <ul class="meaning-list">
+                        <li>জ্ঞান, বিদ্যা, তত্ত্ব</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">شَاءَ</h3>
+                    <ul class="meaning-list">
+                        <li>ইচ্ছা করে, চান</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">وَسِعَ</h3>
+                    <ul class="meaning-list">
+                        <li>পরিব্যপ্ত, বিস্তৃত</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">كُرْسِيُّهُ</h3>
+                    <ul class="meaning-list">
+                        <li>চেয়ার, আসন, আরশ</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">يَؤُودُهُ</h3>
+                    <ul class="meaning-list">
+                        <li>ক্লান্ত করে, ভারাক্রান্ত করে</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">حِفْظُهُمَا</h3>
+                    <ul class="meaning-list">
+                        <li>তত্ত্বাবধান, সংরক্ষণ, হেফাযত</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">الْعَلِيُّ</h3>
+                    <ul class="meaning-list">
+                        <li>সুউচ্চ</li>
+                    </ul>
+                </div>
+                
+                <div class="word-card">
+                    <h3 class="word-card-title">الْعَظِيمُ</h3>
+                    <ul class="meaning-list">
+                        <li>সুমহান</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="full-translation">
+                <h3 class="translation-title"><i class="fas fa-language"></i> সম্পূর্ণ বাংলা অনুবাদ</h3>
+                <p>আল্লাহ, তিনি ছাড়া কোনো উপাস্য নেই, তিনি চিরঞ্জীব, চিরস্থায়ী। তাঁকে তন্দ্রাও স্পর্শ করে না, নিদ্রাও নয়। আসমান ও যমীনে যা কিছু আছে, সবই তাঁর। কে সেই ব্যক্তি যে তাঁর কাছে সুপারিশ করতে পারে তাঁর অনুমতি ছাড়া? তিনি জানেন তাদের সামনে ও পিছনে যা কিছু আছে। আর তাঁর জ্ঞানের কোনো কিছুই তারা আয়ত্ত করতে পারে না, তিনি যা ইচ্ছা করেন তা ছাড়া। তাঁর আসন আসমান ও যমীনকে পরিব্যাপ্ত করে আছে। আর সেগুলোর হেফাযত করা তাঁকে ক্লান্তও করে না। আর তিনি সর্বোচ্চ, সর্বশ্রেষ্ঠ।</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-table"></i> শব্দ ব্যবহারের তুলনামূলক তালিকা</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>আরবি বাক্য</th>
+                        <th>বাংলা অর্থ</th>
+                        <th>নির্বাচিত শব্দ</th>
+                        <th>ব্যাখ্যা</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="arabic-word">الْحَيُّ الْقَيُّومُ</td>
+                        <td>চিরঞ্জীব, চিরস্থায়ী</td>
+                        <td class="arabic-word"><span class="highlight">الْحَيُّ</span></td>
+                        <td>চিরঞ্জীব, যিনি চিরকাল বেঁচে থাকেন</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-word">الْقَيُّومُ</td>
+                        <td>চিরস্থায়ী, সজাগ, সবকিছুর ধারক</td>
+                        <td class="arabic-word"><span class="highlight">الْقَيُّومُ</span></td>
+                        <td>চিরস্থায়ী, সজাগ, সবকিছুর ধারক</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-word">تَأْخُذُهُ سِنَةٌ</td>
+                        <td>তাঁকে তন্দ্রা স্পর্শ করে</td>
+                        <td class="arabic-word"><span class="highlight">تَأْخُذُهُ</span></td>
+                        <td>তাঁকে স্পর্শ করে, আঁকড়ে ধরে, চেপে ধরে</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-word">السَّمَاوَاتِ</td>
+                        <td>আকাশসমূহ</td>
+                        <td class="arabic-word"><span class="highlight">السَّمَاوَاتِ</span></td>
+                        <td>আকাশসমূহ (বহুবচন), سَمَاءُ (একবচন)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>© ২০২৩ আয়াতুল কুরসি | সকল права защищены</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            const newTheme = current === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            
+            // Update button icon
+            const themeIcon = document.querySelector('.theme-toggle i');
+            if (newTheme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+            }
+            
+            // Save preference
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Load saved theme preference
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+                const themeIcon = document.querySelector('.theme-toggle i');
+                if (savedTheme === 'dark') {
+                    themeIcon.className = 'fas fa-sun';
+                } else {
+                    themeIcon.className = 'fas fa-moon';
+                }
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+        });
+    </script>
+</body>
+</html>
